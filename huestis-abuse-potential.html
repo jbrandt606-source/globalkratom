@@ -138,35 +138,34 @@ main.container{padding-top:1px;padding-bottom:12px}
 @media(max-width:760px){.stat-grid,.effect-grid,.simple-grid{grid-template-columns:1fr 1fr}.effect,.simple-grid>div{padding:14px}}
 @media(max-width:420px){.effect-grid,.simple-grid{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="/assets/gkpr-navigation.css">
+<script src="/assets/gkpr-navigation.js" defer></script>
 </head>
 <body>
-<div class="topbar">GLOBALKRATOM.ORG · Evidence-based policy resources</div>
-<div class="nav-bar">
-<div class="container">
-<div class="nav-inner">
-<a class="brand" href="/">
-<img alt="Global Kratom Policy Review icon" src="/review.png"/>
-<div>
-<div class="brand-title">Global <span>Kratom</span> Policy Review</div>
-<div class="brand-sub">Research · Analysis · Policy</div>
+<!-- gkpr:header -->
+<div id="gkpr-header" role="banner">
+  <div class="gkpr-strip">GLOBALKRATOM.ORG · <a href="https://www.cdc.gov/mmwr/volumes/75/wr/mm7511a1.htm" rel="noopener noreferrer nofollow" target="_blank">Evidence-based CDC report</a> for <a href="https://nida.nih.gov/research-topics/kratom" rel="noopener noreferrer" target="_blank">clinicians</a>, journalists, and families <a href="/stories/">Investigations →</a></div>
+  <div class="gkpr-wrap gkpr-row">
+    <a class="gkpr-brand" href="/" aria-label="Global Kratom Policy Review home">
+      <img src="/review.png" alt="" width="54" height="54">
+      <span>Global <b>Kratom</b> Policy Review<small>Research · Analysis · Policy</small></span>
+    </a>
+    <button type="button" hidden aria-expanded="true" aria-controls="gkpr-links">Menu</button>
+    <div id="gkpr-links" role="navigation" aria-label="Main navigation">
+      <a href="/evidence/index.html">Evidence</a>
+      <a href="/bans/">Ban Tracker</a>
+      <a href="/#issues">Issues</a>
+      <a href="/#lawmakers">For Lawmakers</a>
+      <a href="/states.html">States</a>
+      <a href="/stories/">Investigations</a>
+      <a href="https://antikratom.org">Action Center</a>
+      <a href="/mission.html">Mission</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+  </div>
 </div>
-</a>
-<div class="nav-links">
-<a href="/">Home</a>
-<a href="/evidence/index.html">Evidence</a>
-<a href="/lawmakers.html">For Lawmakers</a>
-<a href="https://antikratom.org">Action Center</a>
-</div>
-<button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
-</div>
-<div class="mobile-menu" id="mobileMenu">
-<a href="/">Home</a>
-<a href="/evidence/index.html">Evidence</a>
-<a href="/lawmakers.html">For Lawmakers</a>
-<a href="https://antikratom.org">Action Center</a>
-</div>
-</div>
-</div>
+<!-- /gkpr:header -->
+
 <section class="hero-story"><div class="container"><div class="hero-content"><h1>What a 2026 Human Study Reveals About Kratom Abuse Potential</h1><p>Coe, Huestis and colleagues | Randomized, double-blind, placebo-controlled clinical research</p></div></div></section>
 <main class="container">
 <section class="story-card summary"><div class="eyebrow">2026 HUMAN CLINICAL STUDY · RESEARCH SUMMARY</div><h2>At a glance</h2><p><strong>Controlled human research found that dried kratom leaf can produce measurable, dose-related subjective drug effects.</strong> The highest single dose differed significantly from placebo on the study’s drug-effect measures. Abuse-related adverse events were more common at higher doses, although investigators described the overall effects as modest.</p><p>No serious adverse events or clinically meaningful opioid withdrawal were observed in this short trial. Those findings are important, but do not establish long-term safety or rule out dependence after prolonged use.</p><div class="stat-grid"><div class="stat"><b>116</b><span>Healthy participants</span></div><div class="stat"><b>53.2 mg</b><span>Highest mitragynine dose</span></div><div class="stat"><b>15 days</b><span>Repeated-dose period</span></div><div class="stat"><b>2026</b><span>Publication year</span></div></div><p class="source">Coe, Huestis, Wang and colleagues. <em>Drug Testing and Analysis</em> (2026). <a href="https://pubmed.ncbi.nlm.nih.gov/42144893/">PubMed PMID 42144893 ↗</a></p></section>
@@ -177,11 +176,43 @@ main.container{padding-top:1px;padding-bottom:12px}
 <section class="story-card"><h2>Why this matters for Schedule I review</h2><div class="simple-grid"><div><strong>Evidence supporting further scheduling scrutiny</strong><p>Controlled human evidence of dose-associated psychoactive effects and abuse-related events is relevant to assessing abuse potential.</p></div><div><strong>What cannot be concluded</strong><p>The authors characterized the effects as modest. This study alone does not establish <em>high</em> abuse potential, addiction rates, or the complete legal case for Schedule I.</p></div><div><strong>What other evidence is needed</strong><p>Long-term dependence, withdrawal, patterns of misuse, population harms, toxicology, and accepted medical-use evidence must be evaluated separately.</p></div><div><strong>Important distinction</strong><p>The results concern a standardized dried-leaf preparation, not every commercial extract or concentrated kratom-derived compound.</p></div></div></section>
 <section class="story-card"><h2>What the study does not show</h2><ul class="clean-list"><li>No serious adverse events or deaths were reported in this trial.</li><li>No clinically meaningful opioid withdrawal was detected using the study’s criteria.</li><li>The study was short and used healthy, kratom-naive volunteers.</li><li>Results cannot establish the safety of chronic, high-frequency, or unregulated commercial use.</li></ul><p class="source"><strong>Source:</strong> Coe M, Huestis M, Wang D, et al. <em>Assessment of Abuse Potential-Related Effects of Oral Dried Kratom Leaf Powder in Healthy Normal Participants Following Single and Multiple Daily Doses.</em> <a href="https://doi.org/10.1002/dta.70089">DOI: 10.1002/dta.70089 ↗</a></p><div class="footnote">Editorial distinction: Study observations are reported separately from policy implications. Schedule I is a statutory determination requiring a broader scientific and medical evaluation.</div></section>
 </main>
-<footer>© 2026 Global Kratom Policy Review. Evidence‑based policy resources.</footer>
-<script>
-  document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-    document.getElementById('mobileMenu').classList.toggle('open');
-  });
-</script>
+<!-- gkpr:footer -->
+<div id="gkpr-footer" role="contentinfo">
+  <div class="gkpr-wrap">
+    <div class="gkpr-grid">
+      <div>
+        <a class="gkpr-brand" href="/" aria-label="Global Kratom Policy Review home">
+      <img src="/review.png" alt="" width="54" height="54">
+      <span>Global <b>Kratom</b> Policy Review<small>Research · Analysis · Policy</small></span>
+    </a>
+        <div class="gkpr-mission">Promoting truth, accountability, public health, and stronger policy protections.</div>
+      </div>
+      <div>
+        <strong class="gkpr-label">Explore Global Kratom Policy Review</strong>
+        <div class="gkpr-index" role="navigation" aria-label="Footer navigation">
+          <a href="/stories/">Investigations</a>
+          <a href="/bans/">Ban Tracker</a>
+          <a href="/hearing/">Senate Hearing</a>
+          <a href="/states.html">States</a>
+          <a href="/#issues">Issues</a>
+          <a href="/evidence/index.html">Evidence</a>
+          <a href="/lawmakers.html">For Lawmakers</a>
+          <a href="https://antikratom.org" target="_blank" rel="noopener noreferrer">Action Center</a>
+          <a href="/mission.html">Mission</a>
+          <a href="/contact.html">Contact</a>
+          <a href="/ban_hearing.html">Upcoming Hearings</a>
+          <a href="/opms/">OPMS Court Records</a>
+        </div>
+      </div>
+    </div>
+    <div class="gkpr-legal">
+      <span>© 2026 Global Kratom Policy Review. All rights reserved.</span>
+      <span>Educational and legislative reference. <a href="https://www.fda.gov/news-events/public-health-focus/fda-and-kratom" target="_blank" rel="noopener noreferrer">FDA Kratom Info</a> · <a href="https://nida.nih.gov/research-topics/kratom" target="_blank" rel="noopener noreferrer">NIDA Research</a></span>
+    </div>
+  </div>
+</div>
+<!-- /gkpr:footer -->
+
+
 </body>
 </html>

@@ -139,17 +139,34 @@ footer{margin-top:54px;background:var(--navy);color:#cbd5e1;text-align:center;pa
 </style>
 <style>
 html{scroll-behavior:smooth} body{background:#fff}.reading-column{max-width:1100px}.story-card{padding:38px 0;scroll-margin-top:20px}.story-card p{max-width:850px;line-height:1.65}.story-card h2{font-size:clamp(26px,4vw,36px);letter-spacing:-.035em;max-width:900px}.section-index{font-size:11px;font-weight:900;letter-spacing:1.8px;color:var(--red);margin-bottom:9px}.article-jump{padding:22px 0;border-bottom:1px solid var(--line)}.article-jump strong{font-size:11px;letter-spacing:1.5px;color:var(--muted)}.article-jump div{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:10px}.article-jump a{font-size:14px;font-weight:750;color:#12568b}.article-jump a:hover{text-decoration:underline}.fact-strip{margin:22px 0}.fact strong{font-size:clamp(19px,2.5vw,27px);letter-spacing:-.04em}.editorial-line{font-size:clamp(22px,3vw,30px);font-weight:850;line-height:1.35;color:var(--red);max-width:850px;margin:24px 0 0}.scan-list h3,.admission-heading{font-size:21px;line-height:1.35;margin-top:25px!important}.scan-list h3:before,.admission-heading:before{content:'';display:inline-block;width:18px;height:3px;background:var(--red);vertical-align:middle;margin-right:10px}.scan-list p{margin-bottom:18px}.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 42px;margin:24px 0 30px}.chart-grid .data-figure{margin:0;padding:0 0 18px;border:0;border-bottom:1px solid var(--line);background:none;min-width:0}.chart-grid h3{font-size:18px;margin:0 0 18px}.data-label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px}.data-label strong{font-size:23px;font-weight:900;font-variant-numeric:tabular-nums}.data-track{height:10px!important;border-radius:2px;background:#e8edf3;margin:5px 0 13px}.data-bar{height:100%;border-radius:2px;background:var(--navy)}.data-track:nth-of-type(4n) .data-bar{background:var(--red)}.data-figure figcaption{font-size:12px;color:var(--muted)}.numbered li{margin-bottom:16px;max-width:850px}.numbered li::marker{color:var(--red);font-weight:900}.source-note{max-width:850px}.hero-content{max-width:900px}@media(max-width:760px){.chart-grid{grid-template-columns:1fr;gap:22px}.story-card{padding:28px 0}.article-jump div{gap:9px 16px}.article-jump a{font-size:13px}.fact strong{font-size:22px}.data-label strong{font-size:22px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style><style>.threshold-table{overflow-x:auto;margin:24px 0 12px;max-width:100%}.threshold-table .evidence-table tbody th{background:white}.threshold-table .evidence-table td{background:white}.threshold-table .evidence-table caption{padding-left:0}.threshold-table .evidence-table th,.threshold-table .evidence-table td{overflow-wrap:normal}.threshold-table .evidence-table{table-layout:fixed}.threshold-table .evidence-table th:first-child{width:30%}@media(max-width:600px){.threshold-table .evidence-table{font-size:12px}.threshold-table .evidence-table tbody th{font-size:12px}.threshold-table .evidence-table th,.threshold-table .evidence-table td{padding:9px 6px;overflow-wrap:anywhere}}</style></head>
+</style><style>.threshold-table{overflow-x:auto;margin:24px 0 12px;max-width:100%}.threshold-table .evidence-table tbody th{background:white}.threshold-table .evidence-table td{background:white}.threshold-table .evidence-table caption{padding-left:0}.threshold-table .evidence-table th,.threshold-table .evidence-table td{overflow-wrap:normal}.threshold-table .evidence-table{table-layout:fixed}.threshold-table .evidence-table th:first-child{width:30%}@media(max-width:600px){.threshold-table .evidence-table{font-size:12px}.threshold-table .evidence-table tbody th{font-size:12px}.threshold-table .evidence-table th,.threshold-table .evidence-table td{padding:9px 6px;overflow-wrap:anywhere}}</style><link rel="stylesheet" href="/assets/gkpr-navigation.css">
+<script src="/assets/gkpr-navigation.js" defer></script>
+</head>
 <body>
-<div class="topbar">GLOBALKRATOM.ORG · Evidence-based policy resources</div>
-<div class="nav-bar"><div class="container">
-<div class="nav-inner">
-<a class="brand" href="/"><img alt="Global Kratom Policy Review icon" src="/review.png"/><div><div class="brand-title">Global <span>Kratom</span> Policy Review</div><div class="brand-sub">Research · Analysis · Policy</div></div></a>
-<nav aria-label="Main navigation" class="nav-links"><a href="/">Home</a><a class="active" href="/evidence/index.html">Evidence</a><a href="/lawmakers.html">For Lawmakers</a><a href="https://antikratom.org">Action Center</a></nav>
-<button aria-controls="mobileMenu" aria-expanded="false" aria-label="Toggle navigation" class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+<!-- gkpr:header -->
+<div id="gkpr-header" role="banner">
+  <div class="gkpr-strip">GLOBALKRATOM.ORG · <a href="https://www.cdc.gov/mmwr/volumes/75/wr/mm7511a1.htm" rel="noopener noreferrer nofollow" target="_blank">Evidence-based CDC report</a> for <a href="https://nida.nih.gov/research-topics/kratom" rel="noopener noreferrer" target="_blank">clinicians</a>, journalists, and families <a href="/stories/">Investigations →</a></div>
+  <div class="gkpr-wrap gkpr-row">
+    <a class="gkpr-brand" href="/" aria-label="Global Kratom Policy Review home">
+      <img src="/review.png" alt="" width="54" height="54">
+      <span>Global <b>Kratom</b> Policy Review<small>Research · Analysis · Policy</small></span>
+    </a>
+    <button type="button" hidden aria-expanded="true" aria-controls="gkpr-links">Menu</button>
+    <div id="gkpr-links" role="navigation" aria-label="Main navigation">
+      <a href="/evidence/index.html">Evidence</a>
+      <a href="/bans/">Ban Tracker</a>
+      <a href="/#issues">Issues</a>
+      <a href="/#lawmakers">For Lawmakers</a>
+      <a href="/states.html">States</a>
+      <a href="/stories/">Investigations</a>
+      <a href="https://antikratom.org">Action Center</a>
+      <a href="/mission.html">Mission</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+  </div>
 </div>
-<nav aria-label="Mobile navigation" class="mobile-menu" id="mobileMenu"><a href="/">Home</a><a href="/evidence/index.html">Evidence</a><a href="/lawmakers.html">For Lawmakers</a><a href="https://antikratom.org">Action Center</a></nav>
-</div></div>
+<!-- /gkpr:header -->
+
 <header class="hero-story"><div class="container"><div class="hero-content">
 <div class="kicker">FEDERAL SCHEDULING · DEA-1570 / DEA-1644 · UPDATED DECEMBER 5, 2026</div>
 <h1>DEA Documents the Danger. Then Narrows the Ban.</h1>
@@ -172,10 +189,43 @@ html{scroll-behavior:smooth} body{background:#fff}.reading-column{max-width:1100
 <section class="story-card" id="sources"><h2>Primary record and further reading</h2><ol class="source-list"><li id="source1"><a class="source-link" href="https://globalkratom.org/2026-24914.pdf" target="_blank" rel="noopener noreferrer">DEA temporary scheduling order, FR Doc. 2026-24914, docket DEA-1570</a>. Filed December 4, 2026; scheduled publication December 9. Page references throughout refer to the 41-page public inspection PDF hosted on this website. <a class="source-link" href="https://www.federalregister.gov/d/2026-24914" target="_blank" rel="noopener noreferrer">Federal Register record (scheduled publication December 9, 2026)</a>.</li><li id="source-july"><a class="source-link" href="https://globalkratom.org/3factoranalysis.pdf" target="_blank" rel="noopener noreferrer">DEA July 2026 three-factor analysis — original 16-page PDF</a>. Drug and Chemical Evaluation Section, Diversion Control Division. See especially pp. 2, 4 (footnote 3), 6, 9 and 11–13.</li><li <li><a class="source-link" href="https://globalkratom.org/Withdrawal%20dea.pdf" target="_blank" rel="noopener noreferrer">Withdrawal of July 7-OH notice</a> — DEA-1570W, 4 pages. <a class="source-link" href="https://www.federalregister.gov/d/2026-24913" target="_blank" rel="noopener noreferrer">Federal Register record</a>.</li><li><a class="source-link" href="https://globalkratom.org/Cont-mgm-schedule.pdf" target="_blank" rel="noopener noreferrer">Continuation of MGM-15 and MGM-16 Schedule I controls</a> — DEA-1644, 24 pages. <a class="source-link" href="https://www.federalregister.gov/d/2026-24915" target="_blank" rel="noopener noreferrer">Federal Register record</a>.</li><li><a class="source-link" href="https://globalkratom.org/Withdraw-aug8.pdf" target="_blank" rel="noopener noreferrer">Withdrawal of August temporary scheduling order</a> — DEA-1644W, 3 pages. <a class="source-link" href="https://www.federalregister.gov/d/2026-24916" target="_blank" rel="noopener noreferrer">Federal Register record</a>.</li><li id="source3"><a class="source-link" href="https://www.regulations.gov/docket/DEA-1570">DEA-1570 public docket</a> — underlying HHS recommendation and three-factor analysis identified by DEA.</li><li id="source4"><a class="source-link" href="https://www.dea.gov/factsheets/kratom">DEA kratom fact sheet</a>.</li></ol><p class="source-note">Editorial analysis originally dated December 4, updated December 5, 2026, incorporating all four December public-inspection documents and the July three-factor analysis. The original earlier Federal Register documents, revised October three-factor analysis and underlying October 8 HHS letter were not independently reviewed in this update. All four December documents are scheduled for publication December 9. The new order is not yet effective as of this article’s date. Policy recommendations are editorial conclusions, not DEA findings.</p></section>
 </article>
 </main>
-<footer>© 2026 Global Kratom Policy Review. Evidence-based policy resources.</footer>
-<script>
-const menuBtn=document.getElementById('mobileMenuBtn');
-menuBtn.addEventListener('click',()=>{const opened=document.getElementById('mobileMenu').classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(opened));});
-</script>
+<!-- gkpr:footer -->
+<div id="gkpr-footer" role="contentinfo">
+  <div class="gkpr-wrap">
+    <div class="gkpr-grid">
+      <div>
+        <a class="gkpr-brand" href="/" aria-label="Global Kratom Policy Review home">
+      <img src="/review.png" alt="" width="54" height="54">
+      <span>Global <b>Kratom</b> Policy Review<small>Research · Analysis · Policy</small></span>
+    </a>
+        <div class="gkpr-mission">Promoting truth, accountability, public health, and stronger policy protections.</div>
+      </div>
+      <div>
+        <strong class="gkpr-label">Explore Global Kratom Policy Review</strong>
+        <div class="gkpr-index" role="navigation" aria-label="Footer navigation">
+          <a href="/stories/">Investigations</a>
+          <a href="/bans/">Ban Tracker</a>
+          <a href="/hearing/">Senate Hearing</a>
+          <a href="/states.html">States</a>
+          <a href="/#issues">Issues</a>
+          <a href="/evidence/index.html">Evidence</a>
+          <a href="/lawmakers.html">For Lawmakers</a>
+          <a href="https://antikratom.org" target="_blank" rel="noopener noreferrer">Action Center</a>
+          <a href="/mission.html">Mission</a>
+          <a href="/contact.html">Contact</a>
+          <a href="/ban_hearing.html">Upcoming Hearings</a>
+          <a href="/opms/">OPMS Court Records</a>
+        </div>
+      </div>
+    </div>
+    <div class="gkpr-legal">
+      <span>© 2026 Global Kratom Policy Review. All rights reserved.</span>
+      <span>Educational and legislative reference. <a href="https://www.fda.gov/news-events/public-health-focus/fda-and-kratom" target="_blank" rel="noopener noreferrer">FDA Kratom Info</a> · <a href="https://nida.nih.gov/research-topics/kratom" target="_blank" rel="noopener noreferrer">NIDA Research</a></span>
+    </div>
+  </div>
+</div>
+<!-- /gkpr:footer -->
+
+
 </body>
 </html>
