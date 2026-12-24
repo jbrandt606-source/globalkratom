@@ -1,0 +1,90 @@
+/* Shared navigation. Keep page-specific article headers, footnotes and menus independent. */
+#gkpr-header, #gkpr-footer, .gkpr-context {
+  box-sizing:border-box; width:100%; max-width:none; margin:0; padding:0;
+  color:#0b1d34; background:#fff; text-align:left;
+  font:400 15px/1.5 Inter,Arial,sans-serif; letter-spacing:normal; text-transform:none;
+}
+:is(#gkpr-header,#gkpr-footer) * {
+  box-sizing:border-box; margin:0; padding:0; color:inherit; font:inherit;
+  text-transform:inherit; letter-spacing:inherit; text-align:inherit;
+}
+:is(#gkpr-header,#gkpr-footer) a {
+  border:0; background:transparent; text-decoration:none; box-shadow:none; cursor:pointer;
+}
+:is(#gkpr-header,#gkpr-footer) a:hover, .gkpr-context a:hover {
+  text-decoration:underline; text-underline-offset:3px;
+}
+:is(#gkpr-header,#gkpr-footer) :focus-visible {
+  outline:3px solid currentColor; outline-offset:3px;
+}
+:is(#gkpr-header,#gkpr-footer) .gkpr-wrap {
+  width:100%; max-width:1240px; margin:0 auto; padding:0 28px;
+}
+#gkpr-header { border-bottom:1px solid #dce3eb; position:relative; z-index:2 }
+#gkpr-header .gkpr-strip {
+  background:#0b1d34; color:#dbe7f4; padding:10px 14px; text-align:center;
+  font-size:11px; line-height:1.4; letter-spacing:.05em;
+}
+#gkpr-header .gkpr-strip a, #gkpr-footer .gkpr-legal a {
+  text-decoration:underline; text-underline-offset:3px;
+}
+#gkpr-header .gkpr-strip a:last-child {display:inline-block; margin-inline:8px; font-weight:800; color:white}
+#gkpr-header .gkpr-row {display:flex; align-items:center; justify-content:space-between; gap:18px; padding-block:20px}
+:is(#gkpr-header,#gkpr-footer) .gkpr-brand {
+  display:flex; gap:12px; align-items:center; width:fit-content; min-width:0; text-transform:uppercase;
+  font-size:clamp(17px,1.55vw,22px); line-height:1.12; letter-spacing:.015em; font-weight:900;
+}
+:is(#gkpr-header,#gkpr-footer) .gkpr-brand img {
+  display:block; width:54px; height:54px; flex:none; object-fit:contain; border-radius:0; border:none; box-shadow:none;
+}
+#gkpr-header .gkpr-brand b {color:#c8102e}
+:is(#gkpr-header,#gkpr-footer) .gkpr-brand small {
+  display:block; margin-top:5px; font-size:10px; font-weight:800; letter-spacing:.12em;
+}
+#gkpr-header button {
+  cursor:pointer; display:block; flex:none; background:white; color:#0b1d34; width:auto;
+  border:1px solid #a3b1c3; border-radius:0; box-shadow:none; padding:10px 14px; font-size:14px; font-weight:800;
+}
+#gkpr-header button[hidden] {display:none!important}
+#gkpr-links {
+  display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center;
+  gap:6px clamp(10px,1.1vw,17px); font-size:11px; font-weight:800; text-transform:uppercase;
+}
+#gkpr-links a {display:block; white-space:nowrap; padding-block:8px}
+#gkpr-links a:hover,#gkpr-links a[aria-current="page"] {color:#b71932}
+#gkpr-footer {background:#0b1d34; color:#dbe7f4; padding-block:38px 22px}
+#gkpr-footer .gkpr-grid {display:grid; grid-template-columns:1.25fr 1fr; gap:38px}
+#gkpr-footer .gkpr-brand {color:white; font-size:18px}
+#gkpr-footer .gkpr-brand b {color:#ff8999}
+#gkpr-footer .gkpr-mission {margin-top:14px; max-width:445px; font-size:14px}
+#gkpr-footer .gkpr-label {display:block; color:white; font-size:15px; font-weight:800; margin-bottom:10px}
+#gkpr-footer .gkpr-index {display:grid; grid-template-columns:1fr 1fr; gap:0 14px; font-size:14px}
+#gkpr-footer .gkpr-index a {display:block; padding:5px 0}
+#gkpr-footer .gkpr-legal {
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; color:#cbd5e1;
+  border-top:1px solid #42556e; margin-top:26px; padding-top:18px; font-size:12px;
+}
+.gkpr-context {background:#f3f6fa; text-align:center; padding:16px 5%; font-size:14px; overflow-wrap:anywhere}
+.gkpr-context a {color:#153e68; font-weight:700; text-decoration:underline}
+@media (max-width:1150px) {
+  #gkpr-header .gkpr-row {flex-wrap:wrap; gap:8px 12px; padding-block:14px}
+  #gkpr-header .gkpr-brand {flex:1; max-width:fit-content}
+  #gkpr-header button[aria-expanded="false"] + #gkpr-links {display:none}
+  #gkpr-links {width:100%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 18px; font-size:13px}
+  #gkpr-links a {border-top:1px solid #dce3eb; padding-block:12px; white-space:normal}
+}
+@media (max-width:760px) {
+  :is(#gkpr-header,#gkpr-footer) .gkpr-wrap {padding-inline:18px}
+  :is(#gkpr-header,#gkpr-footer) .gkpr-brand {font-size:16px; gap:9px}
+  :is(#gkpr-header,#gkpr-footer) .gkpr-brand img {width:42px; height:42px}
+  :is(#gkpr-header,#gkpr-footer) .gkpr-brand small {font-size:9px; letter-spacing:.07em}
+  #gkpr-links {grid-template-columns:repeat(2,minmax(0,1fr)); font-size:12px}
+  #gkpr-footer .gkpr-grid {grid-template-columns:1fr; gap:22px}
+  #gkpr-footer .gkpr-index a {padding-block:10px}
+}
+@media (max-width:380px) {
+  #gkpr-header .gkpr-brand {font-size:14px}
+  #gkpr-header .gkpr-brand small {font-size:8px}
+  #gkpr-links {grid-template-columns:1fr}
+}
+@media print {#gkpr-header, #gkpr-footer {display:none!important}}

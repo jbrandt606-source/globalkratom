@@ -94,36 +94,34 @@ body::before{ content:""; position:fixed; inset:0; background:url("/evidence/ass
 
 }
 </style>
+<link rel="stylesheet" href="/assets/gkpr-navigation.css">
+<script src="/assets/gkpr-navigation.js" defer></script>
 </head>
 <body>
-<div class="topbar">GLOBALKRATOM.ORG · Evidence-based policy resources</div>
-<div class="nav-bar">
-  <div class="container">
-    <div class="nav-inner">
-      <!-- UPDATED: brand image uses review.png from root, text identity changed to Global Kratom Policy Review -->
-      <a class="brand" href="/">
-        <img src="/review.png" alt="Global Kratom Policy Review icon">
-        <div>
-          <div class="brand-title">Global <span>Kratom</span> Policy Review</div>
-          <div class="brand-sub">Research · Analysis · Policy</div>
-        </div>
-      </a>
-      <div class="nav-links">
-        <a href="/">Home</a>
-        <a href="/evidence/index.html">Evidence</a>
-        <a href="/lawmakers.html" class="active">For Lawmakers</a>
-        <a href="https://antikratom.org">Action Center</a>
-      </div>
-      <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
-    </div>
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="/">Home</a>
+<!-- gkpr:header -->
+<div id="gkpr-header" role="banner">
+  <div class="gkpr-strip">GLOBALKRATOM.ORG · <a href="https://www.cdc.gov/mmwr/volumes/75/wr/mm7511a1.htm" rel="noopener noreferrer nofollow" target="_blank">Evidence-based CDC report</a> for <a href="https://nida.nih.gov/research-topics/kratom" rel="noopener noreferrer" target="_blank">clinicians</a>, journalists, and families <a href="/stories/">Investigations →</a></div>
+  <div class="gkpr-wrap gkpr-row">
+    <a class="gkpr-brand" href="/" aria-label="Global Kratom Policy Review home">
+      <img src="/review.png" alt="" width="54" height="54">
+      <span>Global <b>Kratom</b> Policy Review<small>Research · Analysis · Policy</small></span>
+    </a>
+    <button type="button" hidden aria-expanded="true" aria-controls="gkpr-links">Menu</button>
+    <div id="gkpr-links" role="navigation" aria-label="Main navigation">
       <a href="/evidence/index.html">Evidence</a>
-      <a href="/lawmakers.html" class="active">For Lawmakers</a>
+      <a href="/bans/">Ban Tracker</a>
+      <a href="/#issues">Issues</a>
+      <a href="/#lawmakers">For Lawmakers</a>
+      <a href="/states.html">States</a>
+      <a href="/stories/">Investigations</a>
       <a href="https://antikratom.org">Action Center</a>
+      <a href="/mission.html">Mission</a>
+      <a href="/contact.html">Contact</a>
     </div>
   </div>
 </div>
+<!-- /gkpr:header -->
+
 
 <section class="hero-lawmaker">
   <div class="container">
@@ -136,12 +134,44 @@ body::before{ content:""; position:fixed; inset:0; background:url("/evidence/ass
 
 <main class="container brief-main"><div class="eyebrow">Research reference · November 2026</div><p class="intro">A central reference for legislative staff, researchers, journalists and the public. Browse medical findings by subject, review government records, and consult original publications directly.</p><nav class="jump" aria-label="Page sections"><a href="#medical">Medical evidence</a><a href="#data">Public health data</a><a href="#records">Government records</a><a href="#documents">Primary documents</a><a href="#faq">Common questions</a></nav><section id="medical"><h2 class="section-title">Scientific & Medical Evidence</h2><div class="resource-list"><a class="resource" href="/dependence.html"><div><h3>Dependence &amp; Withdrawal</h3><p>Physical dependence, withdrawal symptoms and published treatment cases.</p></div><span class="go">Open →</span></a><a class="resource" href="/cardiac.html"><div><h3>Cardiac Toxicity</h3><p>Abnormal heart rhythms, cardiac arrest and impaired heart function.</p></div><span class="go">Open →</span></a><a class="resource" href="/liver.html"><div><h3>Liver Injury</h3><p>Liver damage, impaired bile flow and cases requiring transplantation.</p></div><span class="go">Open →</span></a><a class="resource" href="/pregnancy.html"><div><h3>Pregnancy &amp; Neonatal Effects</h3><p>Maternal exposure and opioid withdrawal in newborns.</p></div><span class="go">Open →</span></a><a class="resource" href="/youth.html"><div><h3>Youth Exposure</h3><p>Poison center reports, accidental ingestion and adolescent exposure.</p></div><span class="go">Open →</span></a><a class="resource" href="/contamination.html"><div><h3>Product Contamination</h3><p>Bacteria, heavy metals, undisclosed ingredients and inconsistent potency.</p></div><span class="go">Open →</span></a><a class="resource" href="/evidence/mortality.html"><div><h3>Mortality</h3><p>Medical examiner findings and forensic toxicology.</p></div><span class="go">Open →</span></a><a class="resource" href="/evidence/poison.html"><div><h3>Poison Centers</h3><p>National exposure reports and reported medical outcomes.</p></div><span class="go">Open →</span></a><a class="resource" href="/evidence/epidemiology.html"><div><h3>Prevalence Trends</h3><p>Research on patterns of kratom use.</p></div><span class="go">Open →</span></a></div></section><section id="data"><h2 class="section-title">Public Health Data</h2><div class="stats"><article class="stat"><strong>3,434</strong><p>Poison center exposure reports in 2025</p><small>CDC MMWR, 2026; all ages covered by the report</small><p><a class="source-link" href="/evidence/library/CDCkratom2026.pdf">Source →</a></p></article><article class="stat"><strong>707</strong><p>Youth exposure reports, 2019–2024</p><small>Historical NPDS compilation; includes ages 18–19</small><p><a class="source-link" href="/youth.html">Source →</a></p></article><article class="stat"><strong>199</strong><p>Reported Salmonella outbreak illnesses</p><small>2018 outbreak; 41 states, 54 hospitalizations</small><p><a class="source-link" href="/evidence/library/Kratom-contamination-salmonella.pdf">Source →</a></p></article><article class="stat"><strong>32</strong><p>Liver injury cases in a published review</p><small>Four reported transplant cases</small><p><a class="source-link" href="/evidence/library/liver_2.pdf">Source →</a></p></article></div><p class="note">These figures describe different populations, periods and reporting systems; they are not additive.</p></section><section id="records"><h2 class="section-title">Regulatory & Government Records</h2><div class="resource-list"><a class="resource" href="/bans/"><div><h3>State &amp; Local Laws</h3><p>State and local restrictions and legal developments.</p></div><span class="go">Open →</span></a><a class="resource" href="/ban_hearing.html"><div><h3>Upcoming Hearings</h3><p>Legislative and local government meeting tracker.</p></div><span class="go">Open →</span></a><a class="resource" href="/evidence/fda.html"><div><h3>FDA Records</h3><p>Agency findings and adverse-event reporting resources.</p></div><span class="go">Open →</span></a><a class="resource" href="/7oh_hhs.html"><div><h3>Federal Scheduling</h3><p>Federal records concerning 7-hydroxymitragynine.</p></div><span class="go">Open →</span></a><a class="resource" href="/fdaimport.html"><div><h3>Import Records</h3><p>FDA import refusal and entry records.</p></div><span class="go">Open →</span></a><a class="resource" href="/evidence/index.html"><div><h3>Evidence Library</h3><p>Browse the wider collection of scientific and government records.</p></div><span class="go">Open →</span></a></div></section><section id="documents"><h2 class="section-title">Selected Primary Documents</h2><div class="resource-list"><a class="resource" href="/evidence/library/CDCkratom2026.pdf"><div><h3>CDC MMWR: 1,200% increase in kratom poison center reports (2015-2025)</h3><p>MMWR 2026;75(11):140-146</p></div><span class="go">Open →</span></a><a class="resource" href="/evidence/library/Import Alert 54-15.pdf"><div><h3>FDA Import Alert 54-15: Detention of all kratom dietary supplements</h3><p>FDA 2025</p></div><span class="go">Open →</span></a><a class="resource" href="/evidence/library/Kcpafail.pdf"><div><h3>State kratom regulation and reported health outcomes</h3><p>Addiction 2026; doi:10.1111/add.70416</p></div><span class="go">Open →</span></a><a class="resource" href="/evidence/library/Laboratory Analysis of Kratom Products for Heavy Metals | FDA.pdf"><div><h3>FDA laboratory analysis of heavy metals in kratom</h3><p>FDA Laboratory Analysis 2019</p></div><span class="go">Open →</span></a><a class="resource" href="/evidence/library/neonate1.pdf"><div><h3>Neonatal abstinence syndrome from prenatal kratom exposure</h3><p>Pediatrics 2018; Neonatology review 2023</p></div><span class="go">Open →</span></a><a class="resource" href="/evidence/library/kratom_cardiac6.pdf"><div><h3>Cardiac toxicity: Brugada syndrome &amp; ventricular fibrillation</h3><p>JACC Case Rep. 2025-2026</p></div><span class="go">Open →</span></a><a class="resource" href="/evidence/library/kratom-contamination-salmonella.pdf"><div><h3>Multistate Salmonella outbreak linked to kratom (199 cases, 41 states)</h3><p>J Food Prot. 2022</p></div><span class="go">Open →</span></a><a class="resource" href="/evidence/library/Case report 9 - Two Single-Drug Fatal Intoxications by Mitragynine.pdf"><div><h3>Single-drug fatalities with mitragynine as sole intoxicant</h3><p>J Anal Toxicol. 2022; Acad Forensic Pathol 2023</p></div><span class="go">Open →</span></a><a class="resource" href="/evidence/library/Kratom-contamination-salmonella-FDA-warning-13.pdf"><div><h3>FDA Mandatory Recall Order</h3><p>Archived government document</p></div><span class="go">Open →</span></a><a class="resource" href="/evidence/library/csi - bia - mitragynine (comments due 1.28.2026).pdf"><div><h3>State Pharmacy Board Actions</h3><p>Archived government document</p></div><span class="go">Open →</span></a></div></section><section id="faq"><h2 class="section-title">Common Questions</h2><p class="note swipe">Swipe horizontally to view the full table.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Common questions"><table><thead><tr><th scope="col">Question</th><th scope="col">Background</th></tr></thead><tbody><tr><td>What is 7-OH?</td><td>7-hydroxymitragynine is an opioid-active alkaloid present in small amounts in kratom leaf and also sold in concentrated products.</td></tr><tr><td>What is the difference between dependence and addiction?</td><td>Physical dependence means the body adapts to a substance and withdrawal can occur when use stops. A substance use disorder involves a broader pattern of impaired control or harm.</td></tr><tr><td>What do poison center reports measure?</td><td>Reported exposures and associated outcomes, rather than the total number of people using a product.</td></tr><tr><td>What is the difference between FDA and DEA authority?</td><td>FDA administers federal food and drug laws. DEA administers federal controlled-substance scheduling and enforcement under the Controlled Substances Act.</td></tr><tr><td>How do state restrictions differ?</td><td>State laws may address sales, possession, age limits, product composition or controlled-substance classification. Consult the current statute or agency record for the jurisdiction.</td></tr></tbody></table></div></section></main>
 
-<footer>© 2026 Global Kratom Policy Review. Evidence‑based policy resources.</footer>
+<!-- gkpr:footer -->
+<div id="gkpr-footer" role="contentinfo">
+  <div class="gkpr-wrap">
+    <div class="gkpr-grid">
+      <div>
+        <a class="gkpr-brand" href="/" aria-label="Global Kratom Policy Review home">
+      <img src="/review.png" alt="" width="54" height="54">
+      <span>Global <b>Kratom</b> Policy Review<small>Research · Analysis · Policy</small></span>
+    </a>
+        <div class="gkpr-mission">Promoting truth, accountability, public health, and stronger policy protections.</div>
+      </div>
+      <div>
+        <strong class="gkpr-label">Explore Global Kratom Policy Review</strong>
+        <div class="gkpr-index" role="navigation" aria-label="Footer navigation">
+          <a href="/stories/">Investigations</a>
+          <a href="/bans/">Ban Tracker</a>
+          <a href="/hearing/">Senate Hearing</a>
+          <a href="/states.html">States</a>
+          <a href="/#issues">Issues</a>
+          <a href="/evidence/index.html">Evidence</a>
+          <a href="/lawmakers.html">For Lawmakers</a>
+          <a href="https://antikratom.org" target="_blank" rel="noopener noreferrer">Action Center</a>
+          <a href="/mission.html">Mission</a>
+          <a href="/contact.html">Contact</a>
+          <a href="/ban_hearing.html">Upcoming Hearings</a>
+          <a href="/opms/">OPMS Court Records</a>
+        </div>
+      </div>
+    </div>
+    <div class="gkpr-legal">
+      <span>© 2026 Global Kratom Policy Review. All rights reserved.</span>
+      <span>Educational and legislative reference. <a href="https://www.fda.gov/news-events/public-health-focus/fda-and-kratom" target="_blank" rel="noopener noreferrer">FDA Kratom Info</a> · <a href="https://nida.nih.gov/research-topics/kratom" target="_blank" rel="noopener noreferrer">NIDA Research</a></span>
+    </div>
+  </div>
+</div>
+<!-- /gkpr:footer -->
 
-<script>
-  document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-    document.getElementById('mobileMenu').classList.toggle('open');
-  });
-</script>
+
+
 </body>
 </html>

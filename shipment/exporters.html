@@ -165,28 +165,35 @@ footer{background:#061426;color:rgba(255,255,255,.68);padding:42px 20px}
 @media(max-width:950px){.site-menu{display:none}.site-menu.open{display:flex;position:absolute;left:0;right:0;top:72px;flex-direction:column;align-items:stretch;padding:16px;background:#fff;border-bottom:1px solid var(--line)}.menu-btn{display:block}.hero-full .container{grid-template-columns:1fr;gap:30px}.hero-right{grid-template-columns:1fr 1fr}.intro-grid,.profile-grid,.network-grid,.two-col{grid-template-columns:1fr}.bar-row{grid-template-columns:220px 1fr 95px}.kpi-grid{grid-template-columns:repeat(2,1fr)}.questions{grid-template-columns:1fr}.series-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:680px){.brand-copy strong{font-size:.87rem}.brand-copy small{display:none}.hero-full .container{gap:20px}.hero-content h1{font-size:26px}.hero-content .subhead{font-size:16px}.hero-right{grid-template-columns:1fr 1fr;gap:10px}.hero-stat{padding:12px 14px}.hero-stat .num{font-size:22px}.hero-stat .label{font-size:11px}.shell{width:min(calc(100% - 22px),var(--max));margin-top:-24px}.panel{padding:24px 18px}.profile-top{display:block}.profile-weight{text-align:left;margin-top:15px}dl{grid-template-columns:1fr}.footer-inner{display:block}.footer-links{margin-top:15px}.series-grid{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="/assets/gkpr-navigation.css">
+<script src="/assets/gkpr-navigation.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="topline">GLOBALKRATOM.ORG · Evidence-based policy resources</div>
-<header class="site-header">
-  <div class="header-inner">
-    <a class="brand" href="/">
-      <img src="/review.png" alt="Global Kratom Policy Review icon">
-      <div class="brand-copy">
-        <strong>GLOBAL <em>KRATOM</em> POLICY REVIEW</strong>
-        <small>RESEARCH · ANALYSIS · POLICY</small>
-      </div>
+<!-- gkpr:header -->
+<div id="gkpr-header" role="banner">
+  <div class="gkpr-strip">GLOBALKRATOM.ORG · <a href="https://www.cdc.gov/mmwr/volumes/75/wr/mm7511a1.htm" rel="noopener noreferrer nofollow" target="_blank">Evidence-based CDC report</a> for <a href="https://nida.nih.gov/research-topics/kratom" rel="noopener noreferrer" target="_blank">clinicians</a>, journalists, and families <a href="/stories/">Investigations →</a></div>
+  <div class="gkpr-wrap gkpr-row">
+    <a class="gkpr-brand" href="/" aria-label="Global Kratom Policy Review home">
+      <img src="/review.png" alt="" width="54" height="54">
+      <span>Global <b>Kratom</b> Policy Review<small>Research · Analysis · Policy</small></span>
     </a>
-    <button class="menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button>
-    <nav id="site-menu" class="site-menu" aria-label="Main navigation">
-      <a href="/">Home</a>
+    <button type="button" hidden aria-expanded="true" aria-controls="gkpr-links">Menu</button>
+    <div id="gkpr-links" role="navigation" aria-label="Main navigation">
       <a href="/evidence/index.html">Evidence</a>
-      <a href="/lawmakers.html">For Lawmakers</a>
+      <a href="/bans/">Ban Tracker</a>
+      <a href="/#issues">Issues</a>
+      <a href="/#lawmakers">For Lawmakers</a>
+      <a href="/states.html">States</a>
+      <a href="/stories/">Investigations</a>
       <a href="https://antikratom.org">Action Center</a>
-    </nav>
+      <a href="/mission.html">Mission</a>
+      <a href="/contact.html">Contact</a>
+    </div>
   </div>
-</header>
+</div>
+<!-- /gkpr:header -->
+
 
 <!-- Sidebar removed entirely -->
 
@@ -478,21 +485,45 @@ footer{background:#061426;color:rgba(255,255,255,.68);padding:42px 20px}
 </div>
 </main>
 
-<footer>
-<div class="footer-inner">
-  <div><strong>Global Kratom Policy Review</strong><div>Research · Analysis · Policy</div></div>
-  <div class="footer-links">
-    <a href="/shipment/intro.html">Main Investigation</a>
-    <a href="/shipment/bills-of-lading.html">Bills of Lading</a>
-    <a href="/shipment/import-alert.html">Import Alert 54-15</a>
-    <a href="/privacy.html">Privacy</a>
-    <a href="/contact.html">Contact</a>
+<div class="gkpr-context"><a href="/shipment/intro.html">Supply Chain Series</a> · <a href="/shipment/bills-of-lading.html">Bills of Lading</a> · <a href="/shipment/import-alert.html">Import Alert 54-15</a></div>
+<!-- gkpr:footer -->
+<div id="gkpr-footer" role="contentinfo">
+  <div class="gkpr-wrap">
+    <div class="gkpr-grid">
+      <div>
+        <a class="gkpr-brand" href="/" aria-label="Global Kratom Policy Review home">
+      <img src="/review.png" alt="" width="54" height="54">
+      <span>Global <b>Kratom</b> Policy Review<small>Research · Analysis · Policy</small></span>
+    </a>
+        <div class="gkpr-mission">Promoting truth, accountability, public health, and stronger policy protections.</div>
+      </div>
+      <div>
+        <strong class="gkpr-label">Explore Global Kratom Policy Review</strong>
+        <div class="gkpr-index" role="navigation" aria-label="Footer navigation">
+          <a href="/stories/">Investigations</a>
+          <a href="/bans/">Ban Tracker</a>
+          <a href="/hearing/">Senate Hearing</a>
+          <a href="/states.html">States</a>
+          <a href="/#issues">Issues</a>
+          <a href="/evidence/index.html">Evidence</a>
+          <a href="/lawmakers.html">For Lawmakers</a>
+          <a href="https://antikratom.org" target="_blank" rel="noopener noreferrer">Action Center</a>
+          <a href="/mission.html">Mission</a>
+          <a href="/contact.html">Contact</a>
+          <a href="/ban_hearing.html">Upcoming Hearings</a>
+          <a href="/opms/">OPMS Court Records</a>
+        </div>
+      </div>
+    </div>
+    <div class="gkpr-legal">
+      <span>© 2026 Global Kratom Policy Review. All rights reserved.</span>
+      <span>Educational and legislative reference. <a href="https://www.fda.gov/news-events/public-health-focus/fda-and-kratom" target="_blank" rel="noopener noreferrer">FDA Kratom Info</a> · <a href="https://nida.nih.gov/research-topics/kratom" target="_blank" rel="noopener noreferrer">NIDA Research</a></span>
+    </div>
   </div>
 </div>
-</footer>
+<!-- /gkpr:footer -->
 
-<script>
-const menu=document.querySelector('.menu-btn'),links=document.querySelector('#site-menu');if(menu)menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
-</script>
+
+
 </body>
 </html>
