@@ -12,6 +12,12 @@
     <priority>1.0</priority>
   </url>
 
+  <!-- State, city and county kratom ban tracker -->
+  <url>
+    <loc>https://globalkratom.org/bans/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+
   <!-- EVIDENCE LIBRARY - Core content, updated weekly -->
   <url>
     <loc>https://globalkratom.org/evidence/index.html</loc>
