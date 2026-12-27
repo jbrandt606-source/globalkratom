@@ -7,7 +7,7 @@
   <!-- HOMEPAGE - Highest priority, daily updates expected -->
   <url>
     <loc>https://globalkratom.org/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -250,6 +250,10 @@
     <loc>https://globalkratom.org/kratom_vs_7oh_vs_mp.html</loc>
   </url>
   <url>
+    <loc>https://globalkratom.org/krave.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
     <loc>https://globalkratom.org/lawmakers.html</loc>
   </url>
   <url>
@@ -356,6 +360,7 @@
   </url>
   <url>
     <loc>https://globalkratom.org/stories/</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://globalkratom.org/sudors2025.html</loc>
