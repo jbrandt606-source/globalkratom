@@ -29,7 +29,7 @@ function unzip(){
    for(let i=0;i<raw.length;i++)buf[i]=raw.charCodeAt(i);
    data=new Blob([buf]).stream();
   }else{
-   const r=await fetch(new URL('record-text.bin?v=406',document.baseURI));
+   const r=await fetch(new URL('record-text.bin?v=445',document.baseURI));
    if(!r.ok)throw Error('Request failed');
    data=r.body;
   }
@@ -78,16 +78,34 @@ function doSearch(pages){
  for(const {d,c} of docs){
   const via= c.id==='moller'? cases.filter(cc=>cc.via?.includes(d.ecf)&&filter(cc)).map(cc=>cc.id):[];
   let owners=(filter(c)?[c.id]:[]).concat(via);
-  if(!owners.length)continue;
+  const related=c.id==='krave'&&d.ecf==='111-1'?getCase('krave-state'):null;
+  const hasState=related&&filter(related);
+  if(!owners.length&&!hasState)continue;
   const matches=[];let titleMatch=false,exact=false;
   if(needle){
    exact=!!docket&&(d.ecf||'').split(/,\s*/).includes(docket);
-   titleMatch=needle.test([label(d,c),c.id==='tucker'?'Tucker v. Palaio':'',d.title,d.group||'',d.path.split('/').pop(),c.number].join(' '));
+   titleMatch=needle.test([label(d,c),c.id==='tucker'?'Tucker v. Palaio':c.id==='krave'?'Krave J.J. v. Ashlynn Marketing Group':'',d.title,d.group||'',d.path.split('/').pop(),c.number].join(' '));
    const texts=pages[d.path];
    for(let i=0;i<texts.length;i++)if(needle.test(texts[i]))matches.push(i+1);
-   if(!matches.length&&!titleMatch&&!exact)continue;
+
   }
-  found.push({c,d,matches,titleMatch,exact,owners});
+  let stateResult=null;
+  if(hasState){
+   const {first,last}=related.included;
+   const subset=matches.filter(i=>i>=first&&i<=last);
+   const entry={...d,title:'M.G. et al. v. Ashlynn Marketing Group · State class action complaint',date:'2025-10-22',ecf:'',pages:last-first+1,group:'Filed as Exhibit H to federal ECF 111-1 · PDF pages 99–142'};
+   const relatedTitle=needle&&needle.test([entry.title,related.number,entry.group,'Krave'].join(' '));
+   if(!needle||subset.length||relatedTitle||exact){
+    owners.push(related.id);
+    stateResult={c:related,d:entry,defaultPage:first,matches:subset,titleMatch:relatedTitle,exact,owners:[related.id]};
+   }
+  }
+  const primary=owners.includes(c.id)||via.length;
+  if(!primary||(needle&&!matches.length&&!titleMatch&&!exact)){
+   if(stateResult)found.push(stateResult);
+   continue;
+  }
+  found.push({c,d,matches,titleMatch,exact,owners,stateResult});
  }
  if(query)found.sort((a,b)=>Number(b.exact)-Number(a.exact)||Number(b.titleMatch)-Number(a.titleMatch)||Number(!!b.matches.length)-Number(!!a.matches.length));
  return found;
@@ -95,8 +113,8 @@ function doSearch(pages){
 let pageTexts;
 function hit(r,n){return '<div class="hit"><a'+external+' href="'+source(r.d,n)+'">'+(r.d.path.endsWith('.html')?'Text':'PDF')+' page '+n+' ↗</a><p>'+excerpt(pageTexts[r.d.path][n-1])+'</p></div>'}
 function docrow(r,i){
- const {c,d,matches}=r,n=matches[0]||(d.path==='opms/pdfs/132-3.pdf'?2:1);
- const entry=r.exact?1:n;
+ const {c,d,matches}=r,n=matches[0]||r.defaultPage||(d.path==='opms/pdfs/132-3.pdf'?2:1);
+ const entry=r.exact?(r.defaultPage||1):n;
  let type=d.path.endsWith('.html')?'text':'PDF';
  const info=[label(d,c),pretty(d.date),number(d.pages)+(d.pages===1?' page':' pages')].filter(Boolean).map(esc).join(' · ');
  return '<article class="row docrow" data-idx="'+i+'"><div><div class="kicker">'+esc(c.brand)+'<span>'+info+'</span></div>'+
@@ -166,16 +184,18 @@ async function render(scroll=false,historyMode='push'){
  if(mode==='files'){
   const selected=pick.value;
   if(selected==='tucker')title.textContent=query?'Tucker search results':'Tucker v. Palaio et al.';
+  if(selected==='krave')title.textContent=query?'Krave search results':'Krave court records';
+  if(selected==='krave-state')title.textContent='Krave state complaint';
   pick.replaceChildren(pick.options[0],...initialPick.filter(o=>hits.has(o.value)||o.value===selected).map(o=>o.cloneNode(true)));
   pick.value=selected;
   pick.classList.toggle('active',!!pick.value);
-  results=matched.filter(r=>!pick.value||r.owners.includes(pick.value));visible=0;
+  results=matched.filter(r=>!pick.value||r.owners.includes(pick.value)).map(r=>selected==='krave-state'&&r.stateResult?r.stateResult:r);visible=0;
   const n=results.length, nc=pick.value&&n?1:new Set(results.flatMap(r=>r.owners)).size;
   const np=results.reduce((a,r)=>a+r.matches.length,0);
   count.textContent=number(n)+' '+(n===1?'file':'files')+' in '+nc+' '+(nc===1?'case':'cases')+(query&&np?' · '+number(np)+' matching '+(np===1?'page':'pages'):'');
-  if(selected==='tucker'){
+  if(selected==='tucker'||selected==='krave'){
    const info=document.createElement('p');info.className='court';info.style.marginBottom='16px';
-   info.innerHTML='<a href="/lawsuits/tucker/">Browse all 42 Tucker files by filing number →</a>';
+   info.innerHTML=selected==='krave'?'<a href="/lawsuits/krave/">Browse all 62 Krave files by filing number →</a>':'<a href="/lawsuits/tucker/">Browse all 42 Tucker files by filing number →</a>';
    list.append(info);
   }
   if(!n){empty();if(selected)list.querySelector('.message p').textContent='No records match in this case. Try another term or select All cases.';else if(relevant.length)list.querySelector('.message p').textContent='The directory contains related case information. Choose Cases to see it. Otherwise try a shorter search.'}else append();
@@ -190,7 +210,7 @@ async function render(scroll=false,historyMode='push'){
     node.querySelector('.event').textContent=c.summary;
     node.querySelector('.eventlabel').textContent='Case overview';
    }
-   if(query&&(c.docs.length||c.via)){
+   if(query&&(c.docs.length||c.via||c.included)){
     const n=matched.filter(r=>r.owners.includes(c.id)).length;
     const b=node.querySelector('[data-files]');
     b.innerHTML=fileIcon+(n?n+' matching '+(n===1?'file':'files'):'All case files');
