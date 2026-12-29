@@ -1,0 +1,132 @@
+{
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-10-28",
+    "results": {
+      "skip": 0,
+      "limit": 1,
+      "total": 1
+    }
+  },
+  "results": [
+    {
+      "safetyreportversion": "1",
+      "safetyreportid": "19744942",
+      "primarysourcecountry": "US",
+      "occurcountry": "US",
+      "transmissiondateformat": "102",
+      "transmissiondate": "20211014",
+      "reporttype": "1",
+      "serious": "1",
+      "seriousnesslifethreatening": "1",
+      "seriousnesshospitalization": "1",
+      "seriousnessdisabling": "1",
+      "seriousnessother": "1",
+      "receivedateformat": "102",
+      "receivedate": "20210824",
+      "receiptdateformat": "102",
+      "receiptdate": "20210824",
+      "fulfillexpeditecriteria": "3",
+      "reportduplicate": {
+        "duplicatesource": "FDA-CTU"
+      },
+      "primarysource": {
+        "reportercountry": "US",
+        "qualification": "5"
+      },
+      "sender": {
+        "sendertype": "2",
+        "senderorganization": "FDA-Public Use"
+      },
+      "receiver": {
+        "receivertype": "6",
+        "receiverorganization": "FDA"
+      },
+      "patient": {
+        "patientonsetage": "43",
+        "patientonsetageunit": "801",
+        "patientweight": "72",
+        "patientsex": "1",
+        "reaction": [
+          {
+            "reactionmeddraversionpt": "24.0",
+            "reactionmeddrapt": "Pain"
+          },
+          {
+            "reactionmeddraversionpt": "24.0",
+            "reactionmeddrapt": "Fatigue"
+          },
+          {
+            "reactionmeddraversionpt": "24.0",
+            "reactionmeddrapt": "Libido decreased"
+          },
+          {
+            "reactionmeddraversionpt": "24.0",
+            "reactionmeddrapt": "Hypersensitivity"
+          },
+          {
+            "reactionmeddraversionpt": "24.0",
+            "reactionmeddrapt": "Urticaria"
+          },
+          {
+            "reactionmeddraversionpt": "24.0",
+            "reactionmeddrapt": "Dizziness"
+          },
+          {
+            "reactionmeddraversionpt": "24.0",
+            "reactionmeddrapt": "Dependence"
+          },
+          {
+            "reactionmeddraversionpt": "24.0",
+            "reactionmeddrapt": "Headache"
+          },
+          {
+            "reactionmeddraversionpt": "24.0",
+            "reactionmeddrapt": "Pancreatitis"
+          }
+        ],
+        "drug": [
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "KING KRATOM",
+            "drugauthorizationnumb": "999999",
+            "drugdosagetext": "?          QUANTITY:50 CAPSULE(S);?",
+            "drugdosageform": "CAPSULE",
+            "drugadministrationroute": "048",
+            "drugindication": "DEPRESSION",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20200101",
+            "drugenddateformat": "102",
+            "drugenddate": "20210810",
+            "drugadditional": "1",
+            "activesubstance": {
+              "activesubstancename": "HERBALS\\MITRAGYNINE"
+            }
+          },
+          {
+            "drugcharacterization": "1",
+            "medicinalproduct": "KING KRATOM",
+            "drugauthorizationnumb": "999999",
+            "drugdosagetext": "?          QUANTITY:50 CAPSULE(S);?",
+            "drugdosageform": "CAPSULE",
+            "drugadministrationroute": "048",
+            "drugindication": "ANXIETY",
+            "drugstartdateformat": "102",
+            "drugstartdate": "20200101",
+            "drugenddateformat": "102",
+            "drugenddate": "20210810",
+            "drugadditional": "1",
+            "activesubstance": {
+              "activesubstancename": "HERBALS\\MITRAGYNINE"
+            }
+          }
+        ],
+        "summary": {
+          "narrativeincludeclinical": "CASE EVENT DATE: 20200101"
+        }
+      }
+    }
+  ]
+}
