@@ -29,7 +29,7 @@ function unzip(){
    for(let i=0;i<raw.length;i++)buf[i]=raw.charCodeAt(i);
    data=new Blob([buf]).stream();
   }else{
-   const r=await fetch(new URL('record-text.bin',document.baseURI));
+   const r=await fetch(new URL('record-text.bin?v=406',document.baseURI));
    if(!r.ok)throw Error('Request failed');
    data=r.body;
   }
@@ -74,15 +74,15 @@ const pretty=iso=>iso?new Date(iso+'T12:00:00Z').toLocaleDateString('en-US',{yea
 function doSearch(pages){
  needle=query?makeNeedle(query):null;
  const found=[];
- const docket=query.match(/^(?:(?:ECF|PACER|Doc(?:ument)?\.?)\s*#?\s*)?(\d{1,4}-\d{1,3})$/i)?.[1];
+ const docket=query.match(/^(?:(?:ECF|PACER|Doc(?:ument)?\.?)\s*#?\s*)?(\d{1,4}(?:-\d{1,3})?)$/i)?.[1];
  for(const {d,c} of docs){
   const via= c.id==='moller'? cases.filter(cc=>cc.via?.includes(d.ecf)&&filter(cc)).map(cc=>cc.id):[];
   let owners=(filter(c)?[c.id]:[]).concat(via);
   if(!owners.length)continue;
   const matches=[];let titleMatch=false,exact=false;
   if(needle){
-   exact=!!docket&&d.ecf.split(/,\s*/).includes(docket);
-   titleMatch=needle.test([label(d,c),d.title,d.group||'',d.path.split('/').pop(),c.number].join(' '));
+   exact=!!docket&&(d.ecf||'').split(/,\s*/).includes(docket);
+   titleMatch=needle.test([label(d,c),c.id==='tucker'?'Tucker v. Palaio':'',d.title,d.group||'',d.path.split('/').pop(),c.number].join(' '));
    const texts=pages[d.path];
    for(let i=0;i<texts.length;i++)if(needle.test(texts[i]))matches.push(i+1);
    if(!matches.length&&!titleMatch&&!exact)continue;
@@ -96,13 +96,14 @@ let pageTexts;
 function hit(r,n){return '<div class="hit"><a'+external+' href="'+source(r.d,n)+'">'+(r.d.path.endsWith('.html')?'Text':'PDF')+' page '+n+' ↗</a><p>'+excerpt(pageTexts[r.d.path][n-1])+'</p></div>'}
 function docrow(r,i){
  const {c,d,matches}=r,n=matches[0]||(d.path==='opms/pdfs/132-3.pdf'?2:1);
+ const entry=r.exact?1:n;
  let type=d.path.endsWith('.html')?'text':'PDF';
  const info=[label(d,c),pretty(d.date),number(d.pages)+(d.pages===1?' page':' pages')].filter(Boolean).map(esc).join(' · ');
  return '<article class="row docrow" data-idx="'+i+'"><div><div class="kicker">'+esc(c.brand)+'<span>'+info+'</span></div>'+
- '<h3><a'+external+' href="'+source(d,n)+'">'+esc(d.title)+'</a></h3><button class="source" data-origin="'+c.id+'">'+esc(c.title)+'</button>'+
+ '<h3><a'+external+' href="'+source(d,entry)+'">'+esc(d.title)+'</a></h3><button class="source" data-origin="'+c.id+'">'+esc(c.title)+'</button>'+
  '<div class="court">'+esc([c.number,d.group].filter(Boolean).join(' · '))+'</div>'+
  (matches.length?hit(r,n)+(matches.length>1?'<details class="morehits"><summary>'+arrow+' '+number(matches.length-1)+' more matching '+(matches.length===2?'page':'pages')+'</summary><div class="morebody"></div></details>':''):query?'<p class="court">File title or docket match</p>':'')+
- '</div><div class="aside"><a class="btn"'+external+' href="'+source(d,n)+'">'+fileIcon+'Open '+type+' ↗</a><a href="'+base+c.article.slice(1)+'"'+external+'>Read the story →</a></div></article>';
+ '</div><div class="aside"><a class="btn"'+external+' href="'+source(d,entry)+'">'+fileIcon+'Open '+type+' ↗</a><a href="'+base+c.article.slice(1)+'"'+external+'>Read the story →</a></div></article>';
 }
 function appendHits(det){
  const r=results[Number(det.closest('article').dataset.idx)];
@@ -153,7 +154,7 @@ async function render(scroll=false,historyMode='push'){
   list.innerHTML='<div class="message" role="status">Searching the archive…</div>';count.textContent='';
   try{pageTexts=await unzip()}catch(e){
    if(id!==job)return;
-   banner.hidden=false;banner.textContent='Full-text search could not load. Reopen the preview in a current browser or retry the search. You can still browse the document list.';
+   banner.hidden=false;banner.textContent='Full-text search could not load. Reload the page in a current browser or retry the search. You can still browse the document list.';
    list.innerHTML='<div class="message"><button data-reset class="action">Browse cases</button></div>';return;
   }
  }
@@ -164,14 +165,20 @@ async function render(scroll=false,historyMode='push'){
  list.replaceChildren();
  if(mode==='files'){
   const selected=pick.value;
-  pick.replaceChildren(pick.options[0],...initialPick.filter(o=>hits.has(o.value)).map(o=>o.cloneNode(true)));
-  pick.value=hits.has(selected)?selected:'';
+  if(selected==='tucker')title.textContent=query?'Tucker search results':'Tucker v. Palaio et al.';
+  pick.replaceChildren(pick.options[0],...initialPick.filter(o=>hits.has(o.value)||o.value===selected).map(o=>o.cloneNode(true)));
+  pick.value=selected;
   pick.classList.toggle('active',!!pick.value);
   results=matched.filter(r=>!pick.value||r.owners.includes(pick.value));visible=0;
   const n=results.length, nc=pick.value&&n?1:new Set(results.flatMap(r=>r.owners)).size;
   const np=results.reduce((a,r)=>a+r.matches.length,0);
   count.textContent=number(n)+' '+(n===1?'file':'files')+' in '+nc+' '+(nc===1?'case':'cases')+(query&&np?' · '+number(np)+' matching '+(np===1?'page':'pages'):'');
-  if(!n){empty();if(relevant.length)list.querySelector('.message p').textContent='The directory contains related case information. Choose Cases to see it. Otherwise try a shorter search.'}else append();
+  if(selected==='tucker'){
+   const info=document.createElement('p');info.className='court';info.style.marginBottom='16px';
+   info.innerHTML='<a href="/lawsuits/tucker/">Browse all 42 Tucker files by filing number →</a>';
+   list.append(info);
+  }
+  if(!n){empty();if(selected)list.querySelector('.message p').textContent='No records match in this case. Try another term or select All cases.';else if(relevant.length)list.querySelector('.message p').textContent='The directory contains related case information. Choose Cases to see it. Otherwise try a shorter search.'}else append();
  }else{
   const showing=relevant.filter(c=>mode==='cases'||c.outcome);
   count.textContent=showing.length===1?'1 case or proceeding':showing.length+' cases and proceedings';
@@ -196,7 +203,7 @@ async function render(scroll=false,historyMode='push'){
  if(historyMode)save(historyMode==='push');
 }
 function reset(){q.value=query='';mode='cases';keys.forEach(k=>el(k).value='');pick.value='';render()}
-function submit(){query=q.value.trim();pick.value='';mode=query?'files':'cases';render(true)}
+function submit(){query=q.value.trim();if(mode!=='files')pick.value='';mode=query||pick.value?'files':'cases';render(true)}
 function restore(){
  const s=new URLSearchParams(location.hash.slice(1));q.value=query=(s.get('q')||'').slice(0,160);
  mode=['cases','files','outcomes'].includes(s.get('view'))?s.get('view'):(query?'files':'cases');
@@ -206,10 +213,10 @@ function restore(){
 }
 form.onsubmit=e=>{e.preventDefault();submit()};
 q.addEventListener('input',()=>{if(!q.value&&query){query='';pick.value='';render(false,'replace')}});
-all('.examples button').forEach(b=>b.onclick=()=>{keys.forEach(k=>el(k).value='');q.value=b.textContent;submit()});
+all('.examples button').forEach(b=>b.onclick=()=>{keys.forEach(k=>el(k).value='');pick.value='';q.value=b.textContent;submit()});
 el('reset').onclick=reset;
 el('clear').onclick=()=>{q.value=query='';render()};
-el('next').querySelector('button').onclick=()=>{let n=visible;append();list.children[n]?.querySelector('a')?.focus()};
+el('next').querySelector('button').onclick=()=>{let n=visible;append();list.querySelectorAll('.docrow')[n]?.querySelector('a')?.focus()};
 all('[data-view]').forEach(b=>b.onclick=()=>{mode=b.dataset.view;pick.value='';render()});
 for(let key of keys)el(key).onchange=()=>{pick.value='';render()};
 pick.onchange=()=>render();
