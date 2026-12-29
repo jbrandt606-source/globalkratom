@@ -29,7 +29,7 @@ function unzip(){
    for(let i=0;i<raw.length;i++)buf[i]=raw.charCodeAt(i);
    data=new Blob([buf]).stream();
   }else{
-   const r=await fetch(new URL('record-text.bin?v=531',document.baseURI));
+   const r=await fetch(new URL('record-text.bin?v=569',document.baseURI));
    if(!r.ok)throw Error('Request failed');
    data=r.body;
   }
