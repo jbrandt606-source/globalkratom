@@ -29,7 +29,7 @@ function unzip(){
    for(let i=0;i<raw.length;i++)buf[i]=raw.charCodeAt(i);
    data=new Blob([buf]).stream();
   }else{
-   const r=await fetch(new URL('record-text.bin?v=579-seri',document.baseURI));
+   const r=await fetch(new URL('record-text.bin?v=585-mckibban',document.baseURI));
    if(!r.ok)throw Error('Request failed');
    data=r.body;
   }
@@ -69,7 +69,7 @@ function excerpt(t){
  return out+esc(s.slice(p))+(b<t.length?'…':'');
 }
 function caseText(c){return [c.title,c.number,c.court,c.brand,c.brands.join(' '),c.people.join(' '),c.summary,c.status,c.aliases||'',categories[c.category]].join(' ')}
-const label=(d,c)=>d.ecf?(c.id==='king'?'TTABVUE ':'ECF ')+d.ecf:'';
+const label=(d,c)=>d.ecf?(c.id==='mckibban'?'Moller ECF ':c.id==='king'?'TTABVUE ':'ECF ')+d.ecf:'';
 const pretty=iso=>iso?new Date(iso+'T12:00:00Z').toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}):'';
 function doSearch(pages){
  needle=query?makeNeedle(query):null;
@@ -84,7 +84,7 @@ function doSearch(pages){
   const matches=[];let titleMatch=false,exact=false;
   if(needle){
    exact=!!docket&&(d.ecf||'').split(/,\s*/).includes(docket);
-   titleMatch=needle.test([label(d,c),c.id==='seri'?'Noah Seri v. Martian Sales, Inc. et al. OPMS Remarkable Herbs':c.id==='tucker'?'Tucker v. Palaio':c.id==='krave'?'Krave J.J. v. Ashlynn Marketing Group':c.id==='moorhead'?'Moorhead v. MIT45':c.id==='diversified'?'MIT45 Diversified Botanics':'',d.title,d.group||'',d.path.split('/').pop(),c.number].join(' '));
+   titleMatch=needle.test([label(d,c),c.id==='mckibban'||via.includes('mckibban')?'Rachel McKibban v. JOpen, LLC et al. 23-2-01183-08':'',c.id==='seri'?'Noah Seri v. Martian Sales, Inc. et al. OPMS Remarkable Herbs':c.id==='tucker'?'Tucker v. Palaio':c.id==='krave'?'Krave J.J. v. Ashlynn Marketing Group':c.id==='moorhead'?'Moorhead v. MIT45':c.id==='diversified'?'MIT45 Diversified Botanics':'',d.title,d.group||'',d.path.split('/').pop(),c.number].join(' '));
    const texts=pages[d.path];
    for(let i=0;i<texts.length;i++)if(needle.test(texts[i]))matches.push(i+1);
 
@@ -122,7 +122,7 @@ function docrow(r,i){
  '<h3><a'+external+' href="'+source(d,entry)+'">'+esc(d.title)+'</a></h3><button class="source" data-origin="'+c.id+'">'+esc(c.title)+'</button>'+
  '<div class="court">'+esc([c.number,d.group].filter(Boolean).join(' · '))+'</div>'+
  (matches.length?hit(r,n)+(matches.length>1?'<details class="morehits"><summary>'+arrow+' '+number(matches.length-1)+' more matching '+(matches.length===2?'page':'pages')+'</summary><div class="morebody"></div></details>':''):query?'<p class="court">File title or docket match</p>':'')+
- '</div><div class="aside"><a class="btn"'+external+' href="'+source(d,entry)+'">'+fileIcon+'Open '+type+' ↗</a><a href="'+base+c.article.slice(1)+'"'+external+'>Read the story →</a></div></article>';
+ '</div><div class="aside"><a class="btn"'+external+' href="'+source(d,entry)+'">'+fileIcon+'Open '+type+' ↗</a><a href="'+base+c.article.slice(1)+'"'+external+'>'+(c.id==='mckibban'?'Browse by source →':'Read the story →')+'</a></div></article>';
 }
 function appendHits(det){
  const r=results[Number(det.closest('article').dataset.idx)];
@@ -184,6 +184,7 @@ async function render(scroll=false,historyMode='push'){
  list.replaceChildren();
  if(mode==='files'){
   const selected=pick.value;
+  if(selected==='mckibban')title.textContent=query?'McKibban search results':'McKibban v. JOpen, LLC et al.';
   if(selected==='seri')title.textContent=query?'Seri search results':'Seri v. Martian Sales, Inc. et al.';
   if(selected==='tucker')title.textContent=query?'Tucker search results':'Tucker v. Palaio et al.';
   if(selected==='krave')title.textContent=query?'Krave search results':'Krave court records';
@@ -194,12 +195,17 @@ async function render(scroll=false,historyMode='push'){
   pick.value=selected;
   pick.classList.toggle('active',!!pick.value);
   results=matched.filter(r=>!pick.value||r.owners.includes(pick.value)).map(r=>selected==='krave-state'&&r.stateResult?r.stateResult:r);visible=0;
+  if(selected==='mckibban'){
+   const mc=getCase(selected);
+   results=results.map(r=>r.c.id!=='moller'?r:{...r,c:mc,d:{...r.d,group:'Washington deposition excerpts filed in Moller v. Martian Sales'}});
+   if(!query)results.sort((a,b)=>Number(!!a.d.ecf)-Number(!!b.d.ecf)||mc.via.indexOf(a.d.ecf)-mc.via.indexOf(b.d.ecf));
+  }
   const n=results.length, nc=pick.value&&n?1:new Set(results.flatMap(r=>r.owners)).size;
   const np=results.reduce((a,r)=>a+r.matches.length,0);
   count.textContent=number(n)+' '+(n===1?'file':'files')+' in '+nc+' '+(nc===1?'case':'cases')+(query&&np?' · '+number(np)+' matching '+(np===1?'page':'pages'):'');
-  if(selected==='seri'||selected==='tucker'||selected==='krave'||mit){
+  if(selected==='mckibban'||selected==='seri'||selected==='tucker'||selected==='krave'||mit){
    const info=document.createElement('p');info.className='court';info.style.marginBottom='16px';
-   info.innerHTML=selected==='seri'?'<a href="/lawsuits/seri/">Browse all 11 Seri files by filing number →</a>':mit?(selected==='diversified'?'<a href="/lawsuits/mit45/#bankruptcy">Browse the five bankruptcy files →</a>':'<a href="/lawsuits/mit45/">Browse the MIT45 lawsuit and bankruptcy filings →</a>'):selected==='krave'?'<a href="/lawsuits/krave/">Browse all 62 Krave files by filing number →</a>':'<a href="/lawsuits/tucker/">Browse all 42 Tucker files by filing number →</a>';
+   info.innerHTML=selected==='mckibban'?'<a href="/lawsuits/mckibban/">Browse all 14 McKibban files by source →</a>':selected==='seri'?'<a href="/lawsuits/seri/">Browse all 11 Seri files by filing number →</a>':mit?(selected==='diversified'?'<a href="/lawsuits/mit45/#bankruptcy">Browse the five bankruptcy files →</a>':'<a href="/lawsuits/mit45/">Browse the MIT45 lawsuit and bankruptcy filings →</a>'):selected==='krave'?'<a href="/lawsuits/krave/">Browse all 62 Krave files by filing number →</a>':'<a href="/lawsuits/tucker/">Browse all 42 Tucker files by filing number →</a>';
    list.append(info);
   }
   if(!n){empty();if(selected)list.querySelector('.message p').textContent='No records match in this case. Try another term or select All cases.';else if(relevant.length)list.querySelector('.message p').textContent='The directory contains related case information. Choose Cases to see it. Otherwise try a shorter search.'}else append();
