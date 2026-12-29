@@ -29,7 +29,7 @@ function unzip(){
    for(let i=0;i<raw.length;i++)buf[i]=raw.charCodeAt(i);
    data=new Blob([buf]).stream();
   }else{
-   const r=await fetch(new URL('record-text.bin?v=445',document.baseURI));
+   const r=await fetch(new URL('record-text.bin?v=531',document.baseURI));
    if(!r.ok)throw Error('Request failed');
    data=r.body;
   }
@@ -84,7 +84,7 @@ function doSearch(pages){
   const matches=[];let titleMatch=false,exact=false;
   if(needle){
    exact=!!docket&&(d.ecf||'').split(/,\s*/).includes(docket);
-   titleMatch=needle.test([label(d,c),c.id==='tucker'?'Tucker v. Palaio':c.id==='krave'?'Krave J.J. v. Ashlynn Marketing Group':'',d.title,d.group||'',d.path.split('/').pop(),c.number].join(' '));
+   titleMatch=needle.test([label(d,c),c.id==='tucker'?'Tucker v. Palaio':c.id==='krave'?'Krave J.J. v. Ashlynn Marketing Group':c.id==='moorhead'?'Moorhead v. MIT45':c.id==='diversified'?'MIT45 Diversified Botanics':'',d.title,d.group||'',d.path.split('/').pop(),c.number].join(' '));
    const texts=pages[d.path];
    for(let i=0;i<texts.length;i++)if(needle.test(texts[i]))matches.push(i+1);
 
@@ -185,6 +185,8 @@ async function render(scroll=false,historyMode='push'){
   const selected=pick.value;
   if(selected==='tucker')title.textContent=query?'Tucker search results':'Tucker v. Palaio et al.';
   if(selected==='krave')title.textContent=query?'Krave search results':'Krave court records';
+  const mit=selected==='moorhead'||selected==='diversified'||(!selected&&el('brand').value==='MIT45');
+  if(mit)title.textContent=selected==='diversified'?'Diversified Botanics bankruptcy':selected==='moorhead'?'Moorhead v. MIT45':'MIT45 court records';
   if(selected==='krave-state')title.textContent='Krave state complaint';
   pick.replaceChildren(pick.options[0],...initialPick.filter(o=>hits.has(o.value)||o.value===selected).map(o=>o.cloneNode(true)));
   pick.value=selected;
@@ -193,9 +195,9 @@ async function render(scroll=false,historyMode='push'){
   const n=results.length, nc=pick.value&&n?1:new Set(results.flatMap(r=>r.owners)).size;
   const np=results.reduce((a,r)=>a+r.matches.length,0);
   count.textContent=number(n)+' '+(n===1?'file':'files')+' in '+nc+' '+(nc===1?'case':'cases')+(query&&np?' · '+number(np)+' matching '+(np===1?'page':'pages'):'');
-  if(selected==='tucker'||selected==='krave'){
+  if(selected==='tucker'||selected==='krave'||mit){
    const info=document.createElement('p');info.className='court';info.style.marginBottom='16px';
-   info.innerHTML=selected==='krave'?'<a href="/lawsuits/krave/">Browse all 62 Krave files by filing number →</a>':'<a href="/lawsuits/tucker/">Browse all 42 Tucker files by filing number →</a>';
+   info.innerHTML=mit?(selected==='diversified'?'<a href="/lawsuits/mit45/#bankruptcy">Browse the five bankruptcy files →</a>':'<a href="/lawsuits/mit45/">Browse the MIT45 lawsuit and bankruptcy filings →</a>'):selected==='krave'?'<a href="/lawsuits/krave/">Browse all 62 Krave files by filing number →</a>':'<a href="/lawsuits/tucker/">Browse all 42 Tucker files by filing number →</a>';
    list.append(info);
   }
   if(!n){empty();if(selected)list.querySelector('.message p').textContent='No records match in this case. Try another term or select All cases.';else if(relevant.length)list.querySelector('.message p').textContent='The directory contains related case information. Choose Cases to see it. Otherwise try a shorter search.'}else append();
