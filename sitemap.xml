@@ -7,7 +7,7 @@
   <!-- HOMEPAGE - Highest priority, daily updates expected -->
   <url>
     <loc>https://globalkratom.org/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -16,6 +16,12 @@
   <url>
     <loc>https://globalkratom.org/bans/</loc>
     <lastmod>2026-12-26</lastmod>
+  </url>
+
+  <!-- Kratom lawsuits and court records -->
+  <url>
+    <loc>https://globalkratom.org/lawsuits/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
 
   <!-- EVIDENCE LIBRARY - Core content, updated weekly -->
@@ -112,9 +118,6 @@
     <loc>https://globalkratom.org/7tabz.html</loc>
   </url>
   <url>
-    <loc>https://globalkratom.org/ban_hearing.html</loc>
-  </url>
-  <url>
     <loc>https://globalkratom.org/banstats.html</loc>
   </url>
   <url>
@@ -122,6 +125,10 @@
   </url>
   <url>
     <loc>https://globalkratom.org/botanictonics.html</loc>
+  </url>
+  <url>
+    <loc>https://globalkratom.org/chief.html</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://globalkratom.org/coa_fraud.html</loc>
@@ -244,6 +251,10 @@
     <loc>https://globalkratom.org/huestis-abuse-potential.html</loc>
   </url>
   <url>
+    <loc>https://globalkratom.org/king.html</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
     <loc>https://globalkratom.org/kratom-patent-40mg.html</loc>
   </url>
   <url>
@@ -257,7 +268,15 @@
     <loc>https://globalkratom.org/lawmakers.html</loc>
   </url>
   <url>
+    <loc>https://globalkratom.org/mit45.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
     <loc>https://globalkratom.org/nacs.html</loc>
+  </url>
+  <url>
+    <loc>https://globalkratom.org/oasis.html</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://globalkratom.org/ohio/brief.html</loc>
@@ -298,9 +317,11 @@
   </url>
   <url>
     <loc>https://globalkratom.org/opms_corporate.html</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://globalkratom.org/opms_defense.html</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://globalkratom.org/opms_pharmacology.html</loc>
@@ -313,6 +334,7 @@
   </url>
   <url>
     <loc>https://globalkratom.org/opms_summary_judgment.html</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://globalkratom.org/opms_warnings.html</loc>
@@ -325,6 +347,10 @@
   </url>
   <url>
     <loc>https://globalkratom.org/physician_kratom.html</loc>
+  </url>
+  <url>
+    <loc>https://globalkratom.org/remarkableherbs.html</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://globalkratom.org/shaman.html</loc>
@@ -389,6 +415,10 @@
   </url>
   <url>
     <loc>https://globalkratom.org/utah/part4.html</loc>
+  </url>
+  <url>
+    <loc>https://globalkratom.org/wholeherbs.html</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://globalkratom.org/worker.html</loc>

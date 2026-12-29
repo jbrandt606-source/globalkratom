@@ -968,6 +968,21 @@ html{scroll-padding-top:115px} body{background:#fff} .hero{padding:0} .hero-grid
 </style>
 <link rel="stylesheet" href="/assets/gkpr-navigation.css">
 <script src="/assets/gkpr-navigation.js" defer></script>
+<style>
+#news .court-archive{display:flex;align-items:center;justify-content:space-between;gap:24px;background:#0b1d34;color:#fff;padding:32px 36px;margin-top:30px;text-align:left;text-decoration:none;border-left:5px solid #b71932}
+#news .court-copy{display:grid;gap:8px}
+#news .court-copy strong{font-size:clamp(23px,2.6vw,32px);font-weight:850;line-height:1.15;letter-spacing:-.025em;text-wrap:balance;color:white}
+#news .court-copy span{font-size:16px;line-height:1.5;color:#dbe6f4}
+#news .court-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;font-weight:800;font-size:15px;line-height:1.4;background:#fff;color:#0b1d34;padding:14px 20px}
+#news .court-cta span{font-size:19px;line-height:1}
+#news .court-archive:hover .court-cta,#news .court-archive:focus-visible .court-cta{color:#b71932}
+#news .court-archive:focus-visible{outline:3px solid #23679b;outline-offset:4px}
+@media(max-width:760px){
+ #news .court-archive{flex-direction:column;align-items:stretch;gap:18px;padding:24px 20px}
+ #news .court-copy span{font-size:15px}
+ #news .court-cta{padding:13px 8px;font-size:14px}
+}
+</style>
 </head>
 <body>
 <!-- gkpr:header -->
@@ -1027,6 +1042,13 @@ html{scroll-padding-top:115px} body{background:#fff} .hero{padding:0} .hero-grid
 <article class="news-card"><a class="news-entry" href="/krave.html"><img src="/krave.jpg" alt="Illustration of three amber capsule bottles on court papers" style="object-position:78% center"/><div class="news-card-content"><div class="category">Court records · Kratom labeling</div><h3>What Krave Left Off the Label</h3><p style="font-size:15px;color:#415166;line-height:1.5">Krave’s website told customers what to buy when they developed tolerance. A lawsuit asked what Krave should have told them before they bought the first bottle.</p><div class="date">December 27, 2026</div></div></a></article>
 </div>
 <div class="all-stories"><a class="btn btn-red" href="/stories/">View all investigations →</a></div>
+<a class="court-archive" href="/lawsuits/">
+  <span class="court-copy">
+    <strong>Kratom Lawsuits &amp; Court Records</strong>
+    <span>Search 7,363 pages of court filings, depositions and exhibits for free.</span>
+  </span>
+  <span class="court-cta"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg>Search the archive <span aria-hidden="true">→</span></span>
+</a>
 <aside class="action-card" id="action">
 <h3>Take Action Today</h3>
 <p>Your voice can drive change. Contact lawmakers and demand stronger protections for families and communities.</p>
