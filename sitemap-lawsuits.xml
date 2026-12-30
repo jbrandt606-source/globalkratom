@@ -1,0 +1,27 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- assign entries = site.static_files | concat: site.pages -%}
+{%- assign seen = '|' -%}
+{%- for entry in entries -%}
+  {%- assign path = entry.url | default: entry.path -%}
+  {%- assign prefix = path | slice: 0, 10 -%}
+  {%- assign ending = path | slice: -11, 11 -%}
+  {%- assign last = path | slice: -1, 1 -%}
+  {%- if prefix == '/lawsuits/' and entry.sitemap != false -%}
+    {%- if ending == '/index.html' or last == '/' -%}
+      {%- assign url = path | remove: 'index.html' -%}
+      {%- assign parts = url | remove_first: '/lawsuits/' | split: '/' -%}
+      {%- assign mark = url | append: '|' | prepend: '|' -%}
+      {%- unless seen contains mark -%}
+        {%- if url == '/lawsuits/' or parts.size == 1 -%}
+          {% assign seen = seen | append: url | append: '|' %}
+  <url><loc>https://globalkratom.org{{ url | xml_escape }}</loc></url>
+        {% endif -%}
+      {%- endunless -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+</urlset>

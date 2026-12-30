@@ -1,0 +1,53 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Source PDFs for reviewed excerpts. Add new source URLs after review. -->
+  <url><loc>https://globalkratom.org/baltimore/records/33-4.pdf</loc></url>
+  <url><loc>https://globalkratom.org/happyhippo/records/ecf-1.pdf</loc></url>
+  <url><loc>https://globalkratom.org/happyhippo/records/ecf-10-5.pdf</loc></url>
+  <url><loc>https://globalkratom.org/happyhippo/records/ecf-10-7.pdf</loc></url>
+  <url><loc>https://globalkratom.org/happyhippo/records/ecf-18-2.pdf</loc></url>
+  <url><loc>https://globalkratom.org/happyhippo/records/ecf-22.pdf</loc></url>
+  <url><loc>https://globalkratom.org/happyhippo/records/funding-statement.pdf</loc></url>
+  <url><loc>https://globalkratom.org/king/records/2024-07-10-Decision.pdf</loc></url>
+  <url><loc>https://globalkratom.org/krave/records/company-research.pdf</loc></url>
+  <url><loc>https://globalkratom.org/krave/records/natural-label.pdf</loc></url>
+  <url><loc>https://globalkratom.org/lawsuits/cm/104.pdf</loc></url>
+  <url><loc>https://globalkratom.org/lawsuits/krave/117.pdf</loc></url>
+  <url><loc>https://globalkratom.org/lawsuits/mit45/80-25.pdf</loc></url>
+  <url><loc>https://globalkratom.org/lawsuits/mit45/80-27.pdf</loc></url>
+  <url><loc>https://globalkratom.org/lawsuits/mit45/80-28.pdf</loc></url>
+  <url><loc>https://globalkratom.org/lawsuits/ohio/final-judgment.pdf</loc></url>
+  <url><loc>https://globalkratom.org/lawsuits/ohio/preliminary-injunction-order.pdf</loc></url>
+  <url><loc>https://globalkratom.org/lawsuits/tucker/28-12.pdf</loc></url>
+  <url><loc>https://globalkratom.org/mit45/records/rule-7023.pdf</loc></url>
+  <url><loc>https://globalkratom.org/mit45/records/sponsorships.pdf</loc></url>
+  <url><loc>https://globalkratom.org/mit45/records/stay.pdf</loc></url>
+  <url><loc>https://globalkratom.org/opms/pdfs/253-3.pdf</loc></url>
+  <url><loc>https://globalkratom.org/opms/pdfs/253-4.pdf</loc></url>
+  <url><loc>https://globalkratom.org/remarkableherbs/seri-20.pdf</loc></url>
+  <url><loc>https://globalkratom.org/wholeherbs/records/jopen.pdf</loc></url>
+{%- assign entries = site.static_files | concat: site.pages -%}
+{%- assign seen = '|' -%}
+{%- for entry in entries -%}
+  {%- assign path = entry.url | default: entry.path -%}
+  {%- assign prefix = path | slice: 0, 10 -%}
+  {%- assign ending = path | slice: -11, 11 -%}
+  {%- assign last = path | slice: -1, 1 -%}
+  {%- if prefix == '/lawsuits/' and entry.sitemap != false -%}
+    {%- if ending == '/index.html' or last == '/' -%}
+      {%- assign url = path | remove: 'index.html' -%}
+      {%- assign parts = url | remove_first: '/lawsuits/' | split: '/' -%}
+      {%- assign mark = url | append: '|' | prepend: '|' -%}
+      {%- unless seen contains mark -%}
+        {%- if parts.size == 2 and parts[0] == 'text' -%}
+          {% assign seen = seen | append: url | append: '|' %}
+  <url><loc>https://globalkratom.org{{ url | xml_escape }}</loc></url>
+        {% endif -%}
+      {%- endunless -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+</urlset>

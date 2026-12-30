@@ -1,0 +1,45 @@
+/* Court records utilities, shared by the directory, cases and text editions */
+.archive-tools{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;margin:16px 0 0;font:700 14px/1.45 Inter,Arial,sans-serif}
+.archive-tools a{padding:5px 0;text-decoration:underline;text-decoration-color:#abbecf;text-underline-offset:4px}
+.archive-tools a:hover{text-decoration-color:currentColor}
+#records .archive-tools{padding:0 0 12px;margin-top:10px;border-bottom:1px solid var(--line);font-size:13px}
+#records .archive-tools+.filters{margin-top:17px}
+.inside .archive-tools{padding-bottom:11px;border-bottom:1px solid var(--line)}
+.leadbar .meta,.collection h2,.collection h3,.paper h2,.leadbar h1{overflow-wrap:anywhere}
+.record small{display:block;font-weight:400;font-size:13px;color:var(--mute);margin-top:5px}
+.collection .record .num{overflow-wrap:anywhere}
+.source-entry:target,.paper:target{box-shadow:inset 3px 0 0 var(--red);padding-left:12px;background:#fff7f6}
+.source-entry .record{margin-bottom:0}
+.source-entry .edition-link{display:inline-block;margin:0 0 15px 113px;font-size:14px;font-weight:700}
+.case-index{display:grid;grid-template-columns:1fr 1fr;gap:0 25px;margin:5px 0 16px}
+.case-index a{display:flex;align-items:baseline;justify-content:space-between;gap:15px;padding:11px 0;border-top:1px solid var(--line);text-decoration:none;font-size:14px;font-weight:700}
+.case-index a:hover{text-decoration:underline}
+.case-index span{font-weight:400;font-size:13px;white-space:nowrap;color:var(--mute)}
+.collection .record-group{font:700 16px/1.4 Inter,Arial,sans-serif;margin:25px 0 12px}
+.edition pre{max-width:72ch;font:18px/1.62 Georgia,serif;margin:16px 0 25px;white-space:pre-wrap;overflow-wrap:anywhere}
+.edition .paper{padding:24px clamp(16px,4vw,42px) 8px}
+.edition .paper:target{border-top-color:var(--red)}
+.edition .paper h2{margin:0}
+.edition .paper h2 a{font-size:14px}
+.edition .paper nav{padding-bottom:10px}
+.edition .notes{margin:15px 0 5px}
+.page-jumps{margin:0 0 16px;display:flex;gap:6px;flex-wrap:wrap}
+.page-jumps a{border:1px solid #bccad6;background:white;min-width:38px;padding:7px 9px;font-size:14px;font-weight:700;text-align:center}
+.edition .intro{font-size:16px}
+.case-outcome{color:#314a62;font-size:15px;line-height:1.6;margin:14px 0 20px}
+.case-outcome strong{color:var(--ink)}
+#sources p{overflow-wrap:anywhere}
+@media(max-width:650px){
+ .archive-tools,#records .archive-tools{column-gap:15px;font-size:13px}
+ #records .archive-tools{margin-top:6px;padding-bottom:7px}
+ .case-index{grid-template-columns:1fr}
+ .source-entry .edition-link{margin-left:0}
+ .edition .paper{padding-top:16px}
+ .edition pre{font-size:16px}
+}
+@media print{.archive-tools,.page-jumps,.case-index,.group-top{display:none}}
+@media screen and (max-width:520px){
+ .archive-tools,#records .archive-tools{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+ .archive-tools a{width:fit-content;max-width:100%}
+ .archive-tools a:only-child,.archive-tools a:last-child:nth-child(odd){grid-column:1/-1}
+}

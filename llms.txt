@@ -1,0 +1,43 @@
+# Global Kratom Policy Review
+
+> Global Kratom Policy Review publishes investigations, policy research and selected public court records. The publisher advocates for a kratom ban.
+
+## Kratom lawsuits and court records
+
+- [Search the archive](https://globalkratom.org/lawsuits/): Search filings by party, brand, case number or phrase. As of December 30, 2026, the archive lists 21 proceedings, 20 with searchable files. The 654 files contain 11,173 pages.
+- [Court document directory](https://globalkratom.org/lawsuits/documents/): Browse the 644 PDFs and 10 HTML records by case without running a search.
+- [Selected text editions](https://globalkratom.org/lawsuits/text/): Read excerpts alongside links to the corresponding PDF pages.
+- [Litigation timeline](https://globalkratom.org/lawsuits/timeline/): Selected dates and source records.
+- [Methodology, corrections and disclosure](https://globalkratom.org/lawsuits/methodology/): Source selection, counting, redaction and citation practices.
+
+Complaints contain allegations. A court may let a claim proceed without determining liability. For the current status of a case or settlement, check the court docket or the court-authorized administrator. The archive includes public notices in place of some sealed material. A record referenced in another case may be counted under the case that supplied the copy.
+
+## Cases and proceedings
+
+- [L.S. v. Happy Hippo, LLC](https://globalkratom.org/lawsuits/happyhippo/): U.S. District Court for the Eastern District of California · 2:24-cv-02849-DAD-SCR
+- [Mayor and City Council of Baltimore v. JOpen, LLC et al.](https://globalkratom.org/lawsuits/baltimore/): U.S. District Court for the District of Maryland · 1:26-cv-03463-GLR
+- [Moller v. Martian Sales, Inc. et al.](https://globalkratom.org/lawsuits/moller/): U.S. District Court for the Eastern District of Louisiana · 2:24-cv-00228-WBV-DPC
+- [J.J. et al. v. Ashlynn Marketing Group, Inc.](https://globalkratom.org/lawsuits/krave/): U.S. District Court for the Southern District of California · 3:24-cv-00311-GPC-MSB
+- [In re Diversified Botanics, Inc.](https://globalkratom.org/lawsuits/diversified/): U.S. Bankruptcy Court for the District of Delaware · 26-11589-TMH
+- [Moorhead et al. v. MIT45, Inc.](https://globalkratom.org/lawsuits/mit45/): U.S. District Court for the Southern District of California · 3:24-cv-00499-AGS-DEB
+- [Tucker v. Palaio et al.](https://globalkratom.org/lawsuits/tucker/): U.S. District Court for the Eastern District of Virginia · 3:25-cv-00488-DJN
+- [Seri v. Martian Sales, Inc. et al.](https://globalkratom.org/lawsuits/seri/): U.S. District Court for the District of Nevada · 2:26-cv-02495-MMD-MDC
+- [Young et al. v. OPMS Wholesale et al.](https://globalkratom.org/lawsuits/young/): Dallas County Court at Law No. 3, Texas · CC-23-01707-C
+- [McKibban v. JOpen, LLC et al.](https://globalkratom.org/lawsuits/mckibban/): Cowlitz County Superior Court, Washington · 23-2-01183-08
+- [Vidrine v. Konolabs et al.](https://globalkratom.org/lawsuits/wholeherbs/): U.S. District Court for the Western District of Louisiana · 6:22-cv-00492-SMH-CBW
+- [Arizona v. Botanic Tonics, LLC et al.](https://globalkratom.org/lawsuits/arizona/): Superior Court of Arizona, Maricopa County · CV2026-039491
+- [Botanic Tonics, LLC et al. v. Pehrson et al.](https://globalkratom.org/lawsuits/utah/): U.S. District Court for the District of Utah · 2:26-cv-00267-HCN-DBP
+- [Krazy Daze, Inc. et al. v. Ohio Board of Pharmacy](https://globalkratom.org/lawsuits/ohio/): Franklin County Court of Common Pleas, Ohio · 26 CV 004790
+- [Missouri et al. v. Shaman Botanicals, LLC et al.](https://globalkratom.org/lawsuits/shaman/): Circuit Court of Jackson County, Missouri · 2616-CV11773
+- [Missouri et al. v. Relax Relief Rejuvenate Trading LLC et al.](https://globalkratom.org/lawsuits/edp/): Circuit Court of Cole County, Missouri
+- [King Kratom, LLC v. Fye, LLC](https://globalkratom.org/lawsuits/king/): USPTO Trademark Trial and Appeal Board · Opposition 91280954
+- [Estate of Daniel Scott Paul v. OPMS et al.](https://globalkratom.org/lawsuits/paul/): Multnomah County Circuit Court, Oregon · 21CV33403
+- [C.M. et al. v. Martian Sales, Inc.](https://globalkratom.org/lawsuits/cm/): U.S. District Court for the Northern District of California · 3:23-cv-06202-AMO
+- [M.G. et al. v. Ashlynn Marketing Group, Inc.](https://globalkratom.org/lawsuits/krave-state/): Superior Court of California, San Diego County · 25CU057198N
+- [S.C. v. 7Tabz Retail, LLC et al.](https://globalkratom.org/lawsuits/7tabz/): Superior Court of California, San Diego County · 26CU001419N · External settlement documents
+
+## Additional resources
+
+- [Investigations](https://globalkratom.org/stories/)
+- [Kratom ban tracker](https://globalkratom.org/bans/)
+- [Contact and corrections](https://globalkratom.org/contact.html)
