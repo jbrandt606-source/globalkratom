@@ -29,7 +29,7 @@ function unzip(){
    for(let i=0;i<raw.length;i++)buf[i]=raw.charCodeAt(i);
    data=new Blob([buf]).stream();
   }else{
-   const r=await fetch(new URL('record-text.bin?v=616-ohio',document.baseURI));
+   const r=await fetch(new URL('record-text.bin?v=627-cm',document.baseURI));
    if(!r.ok)throw Error('Request failed');
    data=r.body;
   }
@@ -69,7 +69,7 @@ function excerpt(t){
  return out+esc(s.slice(p))+(b<t.length?'…':'');
 }
 function caseText(c){return [c.title,c.number,c.court,c.brand,c.brands.join(' '),c.people.join(' '),c.summary,c.status,c.aliases||'',categories[c.category]].join(' ')}
-const label=(d,c)=>d.ecf?(c.id==='mckibban'?'Moller ECF ':c.id==='king'?'TTABVUE ':'ECF ')+d.ecf:'';
+const label=(d,c)=>d.ecf?(c.id==='mckibban'||(c.id==='cm'&&d.ecf==='132-25')?'Moller ECF ':c.id==='king'?'TTABVUE ':'ECF ')+d.ecf:'';
 const pretty=iso=>iso?new Date(iso+'T12:00:00Z').toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}):'';
 function doSearch(pages){
  needle=query?makeNeedle(query):null;
@@ -84,7 +84,7 @@ function doSearch(pages){
   const matches=[];let titleMatch=false,exact=false;
   if(needle){
    exact=!!docket&&((d.ecf||'').split(/,\s*/).includes(docket)||!!d.ecfPages?.[docket]);
-   titleMatch=needle.test([label(d,c),c.id==='ohio'?c.title+' '+c.brand+' 26AP000735 26AP-735 26-AP-000735 26APE-08-735 26CV004790 26-CV-004790 26CV-4790':'',c.id==='utah'?c.title+' Utah Global Kratom Coalition Feel Free':'',c.id==='arizona'?c.title+' '+c.brand+' CV2026039491':'',c.id==='mckibban'||via.includes('mckibban')?'Rachel McKibban v. JOpen, LLC et al. 23-2-01183-08':'',c.id==='seri'?'Noah Seri v. Martian Sales, Inc. et al. OPMS Remarkable Herbs':c.id==='tucker'?'Tucker v. Palaio':c.id==='krave'?'Krave J.J. v. Ashlynn Marketing Group':c.id==='moorhead'?'Moorhead v. MIT45':c.id==='diversified'?'MIT45 Diversified Botanics':'',d.title,d.group||'',d.path.split('/').pop(),c.number].join(' '));
+   titleMatch=needle.test([label(d,c),c.id==='cm'||via.includes('cm')?'C.M. et al. v. Martian Sales, Inc. C.M. v. Martian Sales CM v Martian Sales 3:23-cv-06202-AMO 4:23-cv-06202-AMO OPMS':c.id==='ohio'?c.title+' '+c.brand+' 26AP000735 26AP-735 26-AP-000735 26APE-08-735 26CV004790 26-CV-004790 26CV-4790':'',c.id==='utah'?c.title+' Utah Global Kratom Coalition Feel Free':'',c.id==='arizona'?c.title+' '+c.brand+' CV2026039491':'',c.id==='mckibban'||via.includes('mckibban')?'Rachel McKibban v. JOpen, LLC et al. 23-2-01183-08':'',c.id==='seri'?'Noah Seri v. Martian Sales, Inc. et al. OPMS Remarkable Herbs':c.id==='tucker'?'Tucker v. Palaio':c.id==='krave'?'Krave J.J. v. Ashlynn Marketing Group':c.id==='moorhead'?'Moorhead v. MIT45':c.id==='diversified'?'MIT45 Diversified Botanics':'',d.title,d.group||'',d.path.split('/').pop(),c.number].join(' '));
    const texts=pages[d.path];
    for(let i=0;i<texts.length;i++)if(needle.test(texts[i]))matches.push(i+1);
 
@@ -184,6 +184,7 @@ async function render(scroll=false,historyMode='push'){
  list.replaceChildren();
  if(mode==='files'){
   const selected=pick.value;
+  if(selected==='cm')title.textContent=query?'C.M. v. Martian Sales search results':getCase('cm').title;
   if(selected==='ohio')title.textContent=query?'Krazy Daze search results':getCase('ohio').title;
   if(selected==='utah')title.textContent=query?'Pehrson search results':getCase('utah').title;
   if(selected==='arizona')title.textContent=query?'Arizona v. Botanic Tonics search results':getCase('arizona').title;
@@ -198,6 +199,11 @@ async function render(scroll=false,historyMode='push'){
   pick.value=selected;
   pick.classList.toggle('active',!!pick.value);
   results=matched.filter(r=>!pick.value||r.owners.includes(pick.value)).map(r=>selected==='krave-state'&&r.stateResult?r.stateResult:r);visible=0;
+  if(selected==='cm'){
+   const cm=getCase('cm');
+   results=results.map(r=>r.c.id==='moller'&&r.d.ecf==='132-25'?{...r,c:cm,defaultPage:2,d:{...r.d,title:'2024 motion to dismiss · Selected pages from California ECF 16',group:'Filed in Moller as ECF 132-25 · California filing dated Feb. 9, 2024'}}:r);
+   if(!query)results.sort((a,b)=>Number(a.d.ecf==='132-25')-Number(b.d.ecf==='132-25'));
+  }
   if(selected==='mckibban'){
    const mc=getCase(selected);
    results=results.map(r=>r.c.id!=='moller'?r:{...r,c:mc,d:{...r.d,group:'Washington deposition excerpts filed in Moller v. Martian Sales'}});
@@ -206,9 +212,9 @@ async function render(scroll=false,historyMode='push'){
   const n=results.length, nc=pick.value&&n?1:new Set(results.flatMap(r=>r.owners)).size;
   const np=results.reduce((a,r)=>a+r.matches.length,0);
   count.textContent=number(n)+' '+(n===1?'file':'files')+' in '+nc+' '+(nc===1?'case':'cases')+(query&&np?' · '+number(np)+' matching '+(np===1?'page':'pages'):'');
-  if(selected==='ohio'||selected==='utah'||selected==='arizona'||selected==='mckibban'||selected==='seri'||selected==='tucker'||selected==='krave'||mit){
+  if(selected==='cm'||selected==='ohio'||selected==='utah'||selected==='arizona'||selected==='mckibban'||selected==='seri'||selected==='tucker'||selected==='krave'||mit){
    const info=document.createElement('p');info.className='court';info.style.marginBottom='16px';
-   info.innerHTML=selected==='ohio'?'<a href="/lawsuits/ohio/">Browse court orders, appeal filings and the witness index →</a>':selected==='utah'?'<a href="/lawsuits/utah/">Browse Utah filings by ECF number and see how the case ended →</a>':selected==='arizona'?'<a href="/lawsuits/arizona/">Browse the complaint, docket and Arizona Attorney General records →</a>':selected==='mckibban'?'<a href="/lawsuits/mckibban/">Browse all 14 McKibban files by source →</a>':selected==='seri'?'<a href="/lawsuits/seri/">Browse all 11 Seri files by filing number →</a>':mit?(selected==='diversified'?'<a href="/lawsuits/mit45/#bankruptcy">Browse the five bankruptcy files →</a>':'<a href="/lawsuits/mit45/">Browse the MIT45 lawsuit and bankruptcy filings →</a>'):selected==='krave'?'<a href="/lawsuits/krave/">Browse all 62 Krave files by filing number →</a>':'<a href="/lawsuits/tucker/">Browse all 42 Tucker files by filing number →</a>';
+   info.innerHTML=selected==='cm'?'<a href="/lawsuits/cm/">Browse all 12 C.M. files and see which exhibits repeat →</a>':selected==='ohio'?'<a href="/lawsuits/ohio/">Browse court orders, appeal filings and the witness index →</a>':selected==='utah'?'<a href="/lawsuits/utah/">Browse Utah filings by ECF number and see how the case ended →</a>':selected==='arizona'?'<a href="/lawsuits/arizona/">Browse the complaint, docket and Arizona Attorney General records →</a>':selected==='mckibban'?'<a href="/lawsuits/mckibban/">Browse all 14 McKibban files by source →</a>':selected==='seri'?'<a href="/lawsuits/seri/">Browse all 11 Seri files by filing number →</a>':mit?(selected==='diversified'?'<a href="/lawsuits/mit45/#bankruptcy">Browse the five bankruptcy files →</a>':'<a href="/lawsuits/mit45/">Browse the MIT45 lawsuit and bankruptcy filings →</a>'):selected==='krave'?'<a href="/lawsuits/krave/">Browse all 62 Krave files by filing number →</a>':'<a href="/lawsuits/tucker/">Browse all 42 Tucker files by filing number →</a>';
    list.append(info);
   }
   if(!n){empty();if(selected)list.querySelector('.message p').textContent='No records match in this case. Try another term or select All cases.';else if(relevant.length)list.querySelector('.message p').textContent='The directory contains related case information. Choose Cases to see it. Otherwise try a shorter search.'}else append();
