@@ -4,8 +4,8 @@
 
 ## Kratom lawsuits and court records
 
-- [Search the archive](https://globalkratom.org/lawsuits/): Search filings by party, brand, case number or phrase. As of December 30, 2026, the archive lists 21 proceedings, 20 with searchable files. The 654 files contain 11,173 pages.
-- [Court document directory](https://globalkratom.org/lawsuits/documents/): Browse the 644 PDFs and 10 HTML records by case without running a search.
+- [Search the archive](https://globalkratom.org/lawsuits/): Search filings by party, brand, case number or phrase. As of January 2, 2027, the archive lists 22 proceedings, 21 with searchable files. The 690 files contain 11,404 pages.
+- [Court document directory](https://globalkratom.org/lawsuits/documents/): Browse the 676 PDFs and 14 HTML records by case without running a search.
 - [Selected text editions](https://globalkratom.org/lawsuits/text/): Read excerpts alongside links to the corresponding PDF pages.
 - [Litigation timeline](https://globalkratom.org/lawsuits/timeline/): Selected dates and source records.
 - [Methodology, corrections and disclosure](https://globalkratom.org/lawsuits/methodology/): Source selection, counting, redaction and citation practices.
@@ -14,6 +14,7 @@ Complaints contain allegations. A court may let a claim proceed without determin
 
 ## Cases and proceedings
 
+- [Harrison v. JOpen, LLC et al.](https://globalkratom.org/lawsuits/harrison/) — U.S. District Court for the Eastern District of Tennessee · 2:25-cv-00030-DCLC-CRW
 - [L.S. v. Happy Hippo, LLC](https://globalkratom.org/lawsuits/happyhippo/): U.S. District Court for the Eastern District of California · 2:24-cv-02849-DAD-SCR
 - [Mayor and City Council of Baltimore v. JOpen, LLC et al.](https://globalkratom.org/lawsuits/baltimore/): U.S. District Court for the District of Maryland · 1:26-cv-03463-GLR
 - [Moller v. Martian Sales, Inc. et al.](https://globalkratom.org/lawsuits/moller/): U.S. District Court for the Eastern District of Louisiana · 2:24-cv-00228-WBV-DPC

@@ -29,7 +29,7 @@ function unzip(){
    for(let i=0;i<raw.length;i++)buf[i]=raw.charCodeAt(i);
    data=new Blob([buf]).stream();
   }else{
-   const r=await fetch(new URL('record-text.bin?v=654-happyhippo',document.baseURI));
+   const r=await fetch(new URL('record-text.bin?v=690-harrison',document.baseURI));
    if(!r.ok)throw Error('Request failed');
    data=r.body;
   }
@@ -84,7 +84,7 @@ function doSearch(pages){
   const matches=[];let titleMatch=false,exact=false;
   if(needle){
    exact=!!docket&&((d.ecf||'').split(/,\s*/).includes(docket)||!!d.ecfPages?.[docket]);
-   titleMatch=needle.test([label(d,c),c.id==='happyhippo'?c.title+' HappyHippo LS v Happy Hippo':'',c.id==='cm'||via.includes('cm')?'C.M. et al. v. Martian Sales, Inc. C.M. v. Martian Sales CM v Martian Sales 3:23-cv-06202-AMO 4:23-cv-06202-AMO OPMS':c.id==='ohio'?c.title+' '+c.brand+' 26AP000735 26AP-735 26-AP-000735 26APE-08-735 26CV004790 26-CV-004790 26CV-4790':'',c.id==='utah'?c.title+' Utah Global Kratom Coalition Feel Free':'',c.id==='arizona'?c.title+' '+c.brand+' CV2026039491':'',c.id==='mckibban'||via.includes('mckibban')?'Rachel McKibban v. JOpen, LLC et al. 23-2-01183-08':'',c.id==='seri'?'Noah Seri v. Martian Sales, Inc. et al. OPMS Remarkable Herbs':c.id==='tucker'?'Tucker v. Palaio':c.id==='krave'?'Krave J.J. v. Ashlynn Marketing Group':c.id==='moorhead'?'Moorhead v. MIT45':c.id==='diversified'?'MIT45 Diversified Botanics':'',d.title,d.group||'',d.path.split('/').pop(),c.number].join(' '));
+   titleMatch=needle.test([label(d,c),c.id==='harrison'?c.title+' Harrison v JOpen':'' ,c.id==='happyhippo'?c.title+' HappyHippo LS v Happy Hippo':'',c.id==='cm'||via.includes('cm')?'C.M. et al. v. Martian Sales, Inc. C.M. v. Martian Sales CM v Martian Sales 3:23-cv-06202-AMO 4:23-cv-06202-AMO OPMS':c.id==='ohio'?c.title+' '+c.brand+' 26AP000735 26AP-735 26-AP-000735 26APE-08-735 26CV004790 26-CV-004790 26CV-4790':'',c.id==='utah'?c.title+' Utah Global Kratom Coalition Feel Free':'',c.id==='arizona'?c.title+' '+c.brand+' CV2026039491':'',c.id==='mckibban'||via.includes('mckibban')?'Rachel McKibban v. JOpen, LLC et al. 23-2-01183-08':'',c.id==='seri'?'Noah Seri v. Martian Sales, Inc. et al. OPMS Remarkable Herbs':c.id==='tucker'?'Tucker v. Palaio':c.id==='krave'?'Krave J.J. v. Ashlynn Marketing Group':c.id==='moorhead'?'Moorhead v. MIT45':c.id==='diversified'?'MIT45 Diversified Botanics':'',d.title,d.group||'',d.path.split('/').pop(),c.number].join(' '));
    const texts=pages[d.path];
    for(let i=0;i<texts.length;i++)if(needle.test(texts[i]))matches.push(i+1);
 
@@ -122,7 +122,7 @@ function docrow(r,i){
  '<h3><a'+external+' href="'+source(d,entry)+'">'+esc(d.title)+'</a></h3><button class="source" data-origin="'+c.id+'">'+esc(c.title)+'</button>'+
  '<div class="court">'+esc([c.number,d.group].filter(Boolean).join(' · '))+'</div>'+
  (matches.length?hit(r,n)+(matches.length>1?'<details class="morehits"><summary>'+arrow+' '+number(matches.length-1)+' more matching '+(matches.length===2?'page':'pages')+'</summary><div class="morebody"></div></details>':''):query?'<p class="court">File title or docket match</p>':'')+
- '</div><div class="aside"><a class="btn"'+external+' href="'+source(d,entry)+'">'+fileIcon+'Open '+type+' ↗</a><a href="'+base+c.article.slice(1)+'"'+external+'>'+(c.id==='mckibban'||c.id==='arizona'||c.id==='utah'||c.id==='ohio'?'Browse by source →':'Read the story →')+'</a></div></article>';
+ '</div><div class="aside"><a class="btn"'+external+' href="'+source(d,entry)+'">'+fileIcon+'Open '+type+' ↗</a><a href="'+base+c.article.slice(1)+'"'+external+'>'+(c.id==='mckibban'||c.id==='arizona'||c.id==='utah'||c.id==='ohio'||c.id==='harrison'?'Browse by source →':'Read the story →')+'</a></div></article>';
 }
 function appendHits(det){
  const r=results[Number(det.closest('article').dataset.idx)];
@@ -184,6 +184,7 @@ async function render(scroll=false,historyMode='push'){
  list.replaceChildren();
  if(mode==='files'){
   const selected=pick.value;
+  if(selected==='harrison')title.textContent=query?'Harrison search results':getCase('harrison').title;
   if(selected==='happyhippo')title.textContent=query?'Happy Hippo search results':getCase('happyhippo').title;
   if(selected==='cm')title.textContent=query?'C.M. v. Martian Sales search results':getCase('cm').title;
   if(selected==='ohio')title.textContent=query?'Krazy Daze search results':getCase('ohio').title;
@@ -213,6 +214,11 @@ async function render(scroll=false,historyMode='push'){
   const n=results.length, nc=pick.value&&n?1:new Set(results.flatMap(r=>r.owners)).size;
   const np=results.reduce((a,r)=>a+r.matches.length,0);
   count.textContent=number(n)+' '+(n===1?'file':'files')+' in '+nc+' '+(nc===1?'case':'cases')+(query&&np?' · '+number(np)+' matching '+(np===1?'page':'pages'):'');
+  if(selected==='harrison'){
+   const info=document.createElement('p');info.className='court';info.style.marginBottom='16px';
+   info.innerHTML='<a href="/lawsuits/harrison/">Browse all 36 Harrison records by filing and exhibit →</a>';
+   list.append(info);
+  }
   if(selected==='happyhippo'){
    const info=document.createElement('p');info.className='court';info.style.marginBottom='16px';
    info.innerHTML='<a href="/lawsuits/happyhippo/">Browse all 27 Happy Hippo files and download the FDA entries →</a>';
