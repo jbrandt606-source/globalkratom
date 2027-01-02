@@ -122,7 +122,7 @@ function docrow(r,i){
  '<h3><a'+external+' href="'+source(d,entry)+'">'+esc(d.title)+'</a></h3><button class="source" data-origin="'+c.id+'">'+esc(c.title)+'</button>'+
  '<div class="court">'+esc([c.number,d.group].filter(Boolean).join(' · '))+'</div>'+
  (matches.length?hit(r,n)+(matches.length>1?'<details class="morehits"><summary>'+arrow+' '+number(matches.length-1)+' more matching '+(matches.length===2?'page':'pages')+'</summary><div class="morebody"></div></details>':''):query?'<p class="court">File title or docket match</p>':'')+
- '</div><div class="aside"><a class="btn"'+external+' href="'+source(d,entry)+'">'+fileIcon+'Open '+type+' ↗</a><a href="'+base+c.article.slice(1)+'"'+external+'>'+(c.id==='mckibban'||c.id==='arizona'||c.id==='utah'||c.id==='ohio'||c.id==='harrison'?'Browse by source →':'Read the story →')+'</a></div></article>';
+ '</div><div class="aside"><a class="btn"'+external+' href="'+source(d,entry)+'">'+fileIcon+'Open '+type+' ↗</a><a href="'+base+c.article.slice(1)+'"'+external+'>'+(c.id==='mckibban'||c.id==='arizona'||c.id==='utah'||c.id==='ohio'?'Browse by source →':'Read the story →')+'</a></div></article>';
 }
 function appendHits(det){
  const r=results[Number(det.closest('article').dataset.idx)];
